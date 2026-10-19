@@ -52,6 +52,16 @@ export const en = {
       },
       {
         num: "02",
+        title: "Journeo – Social media",
+        category: "Graphics / Social media",
+        year: "2026",
+        description: "Visual identity and graphics for the @journeo.app Instagram: carousels and posts built on a custom Figma design system.",
+        techs: ["Figma", "Design System", "Instagram"],
+        live: "https://www.instagram.com/journeo.app/",
+        liveLabel: "Instagram",
+      },
+      {
+        num: "03",
         title: "Outlay",
         category: "Fullstack App",
         year: "2026",
@@ -62,7 +72,7 @@ export const en = {
         slug: "outlay",
       },
       {
-        num: "03",
+        num: "04",
         title: "Splitee",
         category: "Mobile Web App",
         year: "2026",
@@ -73,7 +83,7 @@ export const en = {
         slug: "splitee",
       },
       {
-        num: "04",
+        num: "05",
         title: "Minimalist Portfolio",
         category: "Web / Design",
         year: "2026",

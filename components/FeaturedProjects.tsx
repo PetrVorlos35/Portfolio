@@ -107,7 +107,7 @@ export default function FeaturedProjects() {
                         rel="noopener noreferrer"
                         className={`${PILL} text-black/80 hover:text-white border-black/10 hover:border-black bg-black/5 hover:bg-black`}
                       >
-                        Live
+                        {"liveLabel" in project && project.liveLabel ? project.liveLabel : "Live"}
                         <span className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5">
                           <ArrowIcon size={10} />
                         </span>

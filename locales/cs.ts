@@ -36,7 +36,7 @@ export const cs = {
   projects: {
     label: "Vybrané projekty",
     title: "Věci, které jsem navrhl i postavil.",
-    count: "{count} projekty",
+    count: "{count} projektů",
     caseStudy: "Případová studie",
     items: [
       {
@@ -52,6 +52,16 @@ export const cs = {
       },
       {
         num: "02",
+        title: "Journeo – sociální sítě",
+        category: "Grafika / Social media",
+        year: "2026",
+        description: "Vizuální identita a grafika pro Instagram @journeo.app: carousely a příspěvky postavené na vlastním design systému ve Figmě.",
+        techs: ["Figma", "Design systém", "Instagram"],
+        live: "https://www.instagram.com/journeo.app/",
+        liveLabel: "Instagram",
+      },
+      {
+        num: "03",
         title: "Outlay",
         category: "Fullstack App",
         year: "2026",
@@ -62,7 +72,7 @@ export const cs = {
         slug: "outlay",
       },
       {
-        num: "03",
+        num: "04",
         title: "Splitee",
         category: "Mobilní web app",
         year: "2026",
@@ -73,7 +83,7 @@ export const cs = {
         slug: "splitee",
       },
       {
-        num: "04",
+        num: "05",
         title: "Minimalist Portfolio",
         category: "Web / Design",
         year: "2026",
