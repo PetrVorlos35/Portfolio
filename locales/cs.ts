@@ -52,8 +52,8 @@ export const cs = {
       },
       {
         num: "02",
-        title: "Journeo – sociální sítě",
-        category: "Grafika / Social media",
+        title: "Journeo Social",
+        category: "Social media",
         year: "2026",
         description: "Vizuální identita a grafika pro Instagram @journeo.app: carousely a příspěvky postavené na vlastním design systému ve Figmě.",
         techs: ["Figma", "Design systém", "Instagram"],

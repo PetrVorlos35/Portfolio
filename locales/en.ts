@@ -52,8 +52,8 @@ export const en = {
       },
       {
         num: "02",
-        title: "Journeo – Social media",
-        category: "Graphics / Social media",
+        title: "Journeo Social",
+        category: "Social media",
         year: "2026",
         description: "Visual identity and graphics for the @journeo.app Instagram: carousels and posts built on a custom Figma design system.",
         techs: ["Figma", "Design System", "Instagram"],
