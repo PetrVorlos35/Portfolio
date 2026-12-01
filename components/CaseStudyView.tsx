@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { track } from "@vercel/analytics/react";
+import { track } from "@/lib/analytics";
 import { useLanguage } from "@/context/LanguageContext";
 import { ArrowIcon } from "./Icons";
 import Footer from "./Footer";

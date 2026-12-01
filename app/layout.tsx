@@ -3,7 +3,7 @@ import { DM_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
-import { Analytics } from "@vercel/analytics/react";
+import Analytics from "@/components/Analytics";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ACCENT_BOOT_SCRIPT } from "@/lib/accent";
 
@@ -62,10 +62,7 @@ export default function RootLayout({
       <body className={`${dmSans.className} bg-white text-black antialiased w-full overflow-x-hidden`}>
         <LanguageProvider>
           <a href="#home" className="skip-link">Skip to content</a>
-          {/* Mounted first so window.va is queued up before any descendant's
-              own mount effect can call track() — e.g. CaseStudyView's
-              case_study_view event, which otherwise fires before Analytics
-              has initialized and is silently dropped. */}
+          {/* Own cookie-less tracking (lib/analytics.ts), served by the VPS. */}
           <Analytics />
           <ScrollProgress />
           <Navbar />
