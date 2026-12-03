@@ -8,7 +8,6 @@ import { ArrowIcon } from "./Icons";
 import Contact from "./Contact";
 import Footer from "./Footer";
 
-const PHONE = "+420 604 852 743";
 const EMAIL = "petr@vorlos.eu";
 
 export default function CVView() {
@@ -53,10 +52,6 @@ export default function CVView() {
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-500 mb-8">
             <span>{t.hero.location}</span>
-            <span aria-hidden>·</span>
-            <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="hover:text-accent-ink transition-colors">
-              {PHONE}
-            </a>
             <span aria-hidden>·</span>
             <a href={`mailto:${EMAIL}`} className="hover:text-accent-ink transition-colors">
               {EMAIL}
