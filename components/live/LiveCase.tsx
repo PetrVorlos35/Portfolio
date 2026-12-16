@@ -65,7 +65,7 @@ export default function LiveCase({ slug }: { slug: string }) {
           {t.chapters.map((ch) => {
             const Figure = ch.figure && FIGURES[ch.figure];
             return (
-              <section key={ch.title} className={ch.figure ? "is-figure" : ch.images?.length === 1 && ch.images[0].h > ch.images[0].w * 0.8 ? "is-side" : ""}>
+              <section key={ch.title} className={ch.figure ? `is-figure is-${ch.figure}` : ch.images?.length === 1 && ch.images[0].h > ch.images[0].w * 0.8 ? "is-side" : ""}>
                 <h2>{ch.title}</h2>
                 <div className="lc-text">{ch.text.map((x) => <p key={x}>{x}</p>)}</div>
                 {Figure && <Figure />}

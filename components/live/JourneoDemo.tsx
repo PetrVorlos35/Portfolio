@@ -5,14 +5,14 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTicker } from "./useTicker";
 
-const DAYS = [
+export const DAYS = [
   { d: 12, cs: ["so", "Alfama", "Přílet, Alfama"], en: ["Sat", "Alfama", "Arrival, Alfama"] },
   { d: 13, cs: ["ne", "Belém", "Belém"], en: ["Sun", "Belém", "Belém"] },
   { d: 14, cs: ["po", "Sintra", "Výlet do Sintry"], en: ["Mon", "Sintra", "Day trip to Sintra"] },
   { d: 15, cs: ["út", "Cascais", "Cascais, oceán"], en: ["Tue", "Cascais", "Cascais, ocean"] },
   { d: 16, cs: ["st", "Lisabon", "Volný den"], en: ["Wed", "Lisbon", "Free day"] },
 ];
-const PLANS = {
+export const PLANS = {
   cs: [
     ["13:20 přílet LIS", "15:00 check-in v Alfamě", "18:00 vyhlídka Miradouro da Graça", "20:30 večeře a fado"],
     ["9:30 klášter jeronymitů", "12:00 pastéis de Belém", "15:00 Torre de Belém"],
@@ -28,7 +28,7 @@ const PLANS = {
     [],
   ],
 };
-const PACK = {
+export const PACK = {
   cs: ["Pas", "Nabíječka", "Plavky", "Opalovací krém", "Deštník", "Adaptér"],
   en: ["Passport", "Charger", "Swimsuit", "Sunscreen", "Umbrella", "Adapter"],
 };

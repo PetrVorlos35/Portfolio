@@ -1,9 +1,9 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /** An iPhone drawn in CSS at real proportions (71.5 × 149.6 mm): frame, side buttons, island, status bar. */
-export default function Phone({ label, className = "", children }: { label: string; className?: string; children: ReactNode }) {
+export default function Phone({ label, className = "", style, children }: { label: string; className?: string; style?: CSSProperties; children: ReactNode }) {
   return (
-    <div className={`ip ${className}`} role="group" aria-label={label}>
+    <div className={`ip ${className}`} role="group" aria-label={label} style={style}>
       <i className="ip-key ip-key--action" aria-hidden />
       <i className="ip-key ip-key--up" aria-hidden />
       <i className="ip-key ip-key--down" aria-hidden />

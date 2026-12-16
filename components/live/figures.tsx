@@ -2,6 +2,8 @@
 
 /** Small working models used inside the case studies. Each one shows a single decision. */
 import { useState } from "react";
+import { Chair, Styles } from "./BookdFigures";
+import { Money, Notebook } from "./JourneoFigures";
 import { useLanguage } from "@/context/LanguageContext";
 
 /* ---------------- Journeo: two people save the same trip ---------------- */
@@ -224,4 +226,4 @@ function Cycles() {
   );
 }
 
-export const FIGURES = { conflict: Conflict, race: Race, contrast: Contrast, logo: Logo, cents: Cents, cycles: Cycles };
+export const FIGURES = { conflict: Conflict, race: Race, contrast: Contrast, logo: Logo, cents: Cents, cycles: Cycles, notebook: Notebook, money: Money, chair: Chair, styles: Styles };
