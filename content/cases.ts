@@ -20,12 +20,14 @@ export type CaseText = {
   facts: [string, string][];
   chapters: Chapter[];
 };
-export type Case = { slug: string; title: string; live: string; repo?: string; cs: CaseText; en: CaseText };
+/** `seo` is the description in search results, in Czech like the page the crawlers get. */
+export type Case = { slug: string; title: string; seo: string; live: string; repo?: string; cs: CaseText; en: CaseText };
 
 export const CASES: Case[] = nbsp<Case[]>([
   {
     slug: "journeo",
     title: "Journeo",
+    seo: "Případová studie plánovače výletů pro partu. Jak vznikl společný program, balení, mapa a rozpočet v cizích měnách. React, Express a MariaDB.",
     live: "https://journeo.vorlos.eu",
     repo: "https://github.com/PetrVorlos35/Journeov2",
     cs: {
@@ -58,6 +60,7 @@ export const CASES: Case[] = nbsp<Case[]>([
   {
     slug: "bookd",
     title: "bookd",
+    seo: "Případová studie rezervačního systému pro barbery. Kalendář na telefon do jedné ruky a stránka, kterou si podnik obarví po svém. Next.js a Postgres.",
     live: "https://bookd.cz",
     cs: {
       tagline: "Rezervační systém pro barbery a další lidi, kteří prodávají svůj čas.",
@@ -91,6 +94,7 @@ export const CASES: Case[] = nbsp<Case[]>([
   {
     slug: "splitee",
     title: "Splitee",
+    seo: "Případová studie aplikace na dělení výdajů mezi kamarády. Vzhled podle poštovní složenky a vyrovnání na co nejméně převodů. Next.js a Convex.",
     live: "https://splitee.vorlos.eu",
     repo: "https://github.com/PetrVorlos35/splitee",
     cs: {
@@ -121,6 +125,7 @@ export const CASES: Case[] = nbsp<Case[]>([
   {
     slug: "outlay",
     title: "Outlay",
+    seo: "Případová studie přehledu předplatných. Sečte, kolik stojí měsíc, a před každou platbou pošle e-mail. Next.js a Convex.",
     live: "https://outlay.vorlos.eu",
     repo: "https://github.com/PetrVorlos35/outlay",
     cs: {

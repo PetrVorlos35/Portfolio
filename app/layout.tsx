@@ -4,6 +4,7 @@ import "./globals.css";
 import "./styles-live.css";
 import Analytics from "@/components/Analytics";
 import Consent from "@/components/live/Consent";
+import { SITE } from "@/lib/site";
 import { LanguageProvider } from "@/context/LanguageContext";
 
 const dmSans = DM_Sans({
@@ -15,13 +16,12 @@ const dmSans = DM_Sans({
 const mona = Mona_Sans({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-mona" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-jetbrains" });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vorlos.eu";
-const title = "Petr Vorlíček · Frontend Developer & UI/UX Designer";
+const title = "Petr Vorlíček · Tvorba webů a aplikací, UI/UX design";
 const description =
-  "Portfolio frontend vývojáře a UI/UX designéra z Prahy — návrh i kód, od nápadu po pixel.";
+  "Navrhuju weby a aplikace a pak je i programuju. Frontend vývojář a UI/UX designér na volné noze, Praha a Ústí nad Labem. Projekty si můžete rovnou vyzkoušet.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE),
   title,
   description,
   alternates: {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: siteUrl,
+    url: SITE,
     siteName: "Petr Vorlíček",
     title,
     description,

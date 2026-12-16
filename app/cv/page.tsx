@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { SITE, cvData } from "@/lib/site";
 import Resume from "@/components/live/Resume";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vorlos.eu";
-const title = "Petr Vorlíček · CV";
+const title = "Životopis · Petr Vorlíček, frontend vývojář a UI/UX designér";
 const description =
   "Životopis Petra Vorlíčka, frontend vývojáře a UI/UX designéra z Prahy. Projekty, dovednosti, vzdělání a PDF ke stažení.";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/cv" },
   openGraph: {
     type: "profile",
-    url: `${siteUrl}/cv`,
+    url: `${SITE}/cv`,
     title,
     description,
   },
@@ -24,5 +25,5 @@ export const metadata: Metadata = {
 };
 
 export default function CVPage() {
-  return <Resume />;
+  return <><JsonLd data={cvData} /><Resume /></>;
 }
