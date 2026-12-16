@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "./live/Logo";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Link from "next/link";
@@ -81,9 +82,9 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { name: t.nav.projects, id: "projects" },
-    { name: t.nav.about, id: "about" },
-    { name: t.nav.contact, id: "contact" },
+    { name: t.nav.projects, id: "journeo" },
+    { name: t.nav.about, id: "o-mne" },
+    { name: t.nav.contact, id: "kontakt" },
   ];
 
   // Active highlight is meaningful only on the home page.
@@ -99,9 +100,10 @@ export default function Navbar() {
         <div className="max-w-6xl mx-auto px-6 md:px-10 flex items-center justify-between">
           <button 
             onClick={() => scrollToSection("home")} 
-            className="text-lg font-medium text-black active:scale-[0.98] transition-transform"
+            aria-label="Petr Vorlíček"
+            className="text-black active:scale-[0.98] transition-transform"
           >
-            PV<span className="text-accent">.</span>
+            <Logo className="h-9 w-auto" />
           </button>
 
           {/* Desktop Links */}

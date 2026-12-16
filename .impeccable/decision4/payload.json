@@ -1,0 +1,122 @@
+{
+  "title": "Čtvrtý styl portfolia",
+  "question": "Los padl na „Na stole“. Vezmi ho, sáhni po alternativě, nebo losuj znovu (i s posunem „klidněji“ / „odvážněji“).",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Na stole",
+      "kicker": "THE ROLL",
+      "lineage": "pracovní stůl designéra-vývojáře, focený shora",
+      "thesis": "Žádné téma navíc: na klidné ploše leží věci, které jsi opravdu udělal – vytištěný itinerář z Journea, telefon se Splitee, carousely, CV.",
+      "palette": ["#d5d9d2", "#f7f7f4", "#1c1e1b", "#2a4bd7"],
+      "materials": ["matné lino stolu", "tištěný papír", "sklo telefonu", "tužka"],
+      "viewport": "Shora pohled na stůl: vlevo velké „Petr Vorlíček“, uprostřed jedna věc v ostrosti (telefon se Splitee), ostatní práce leží kolem; tlačítko „Napsat mi“ jako lísteček s e-mailem.",
+      "risk": "Když předměty nebudou řemeslně dotažené (stíny, papír, měřítko), sklouzne to do levného skeuomorfismu.",
+      "raised": [
+        {"from": "challenger-gyaru", "raise": "Každá věc má tvou ručně psanou poznámku s odkazovou čárou: proč to tak je, co jsi řešil – tam je ta osobnost."},
+        {"from": "challenger-greiman", "raise": "Odvaha v měřítku: jméno velké přes půl stolu, poznámky drobné jak na okraji sešitu."},
+        {"from": "challenger-blackhole", "raise": "Vždycky jen jedna věc v ostrosti, zbytek ustoupí – klid místo přeplácanosti."},
+        {"from": "challenger-vu", "raise": "Předměty mají váhu: když na ně najedeš, zvednou se s tlumeným doběhem, ne cuknutím."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "Dopis",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "osobní dopis / průvodní dopis",
+      "thesis": "Celá stránka je klidně napsaný dopis od tebe návštěvníkovi, v první osobě, s podpisem; projekty jsou přílohy.",
+      "palette": ["#fbfbf9", "#1a1a1a", "#2a4bd7", "#e6e8ee"],
+      "materials": ["sazba knihy", "obálka", "přílohy na sponce"],
+      "viewport": "Oslovení „Dobrý den,“ a tři věty o tom, co děláš, velkým čitelným písmem; vpravo přílohy (Journeo, Splitee…), dole podpis a e-mail.",
+      "risk": "Nejbezpečnější a nejznámější z nabídky; když text nebude opravdu tvůj, působí to jako šablona."
+    },
+    {
+      "id": "challenger-hypercard",
+      "label": "Krabice kartiček",
+      "verdict": "competitive",
+      "lineage": "HyperCard stack, 1987",
+      "thesis": "Portfolio jako krabice černobílých kartiček propojených tlačítky – čtení a tvoření je jeden nástroj.",
+      "palette": ["#ffffff", "#000000", "#8a8a8a"],
+      "materials": ["1bit tečkovaný rastr", "ručně kreslená tlačítka"],
+      "viewport": "Jedna kartička uprostřed s tvým jménem a malovanými tlačítky na projekty; zpět vrací přesně tvou cestu.",
+      "case": "Silné pro vývojáře a designéry (poznají to a ocení), slabší pro klienty z běžných firem.",
+      "risk": "Může působit jako retro hříčka – tedy zase kostým."
+    },
+    {
+      "id": "challenger-brick",
+      "label": "Stavební návod",
+      "verdict": "competitive",
+      "lineage": "návod ke stavebnici",
+      "thesis": "Každý projekt jako číslované kroky stavby: od skici přes Figmu po nasazený web – „od nápadu po pixel“ doslova.",
+      "palette": ["#cfe3f2", "#111111", "#d0312d", "#f2c230"],
+      "materials": ["mřížka výstupků", "obrysové linky", "výbuchové pohledy"],
+      "viewport": "Velké číslo kroku 1, vlevo „díly“ (Figma, React, Convex), uprostřed rozložený Splitee, šipka ukazuje, kam co zapadne.",
+      "case": "Nejjasněji ukazuje tvůj proces design→kód; hůř sedí na „klidné a lidské“.",
+      "risk": "Hravost může přebít preciznost."
+    },
+    {
+      "id": "challenger-gyaru",
+      "label": "Japonský módní časopis",
+      "verdict": "declined",
+      "lineage": "gyaru magazíny",
+      "palette": ["#ff3d8b", "#e8b830", "#ffffff"],
+      "materials": ["třpytivé obrysy", "vystřižené postavy"],
+      "thesis": "Přeplněná dvoustrana s ručními popisky ke každé věci.",
+      "viewport": "Projekty přes sebe jako vystřižené postavy.",
+      "risk": "Hlučné, proti zadání.",
+      "case": "Prohrává na obou osách: hlučné a mimo tvůj svět.",
+      "kept": "Ruční popisek s čárou u každé věci."
+    },
+    {
+      "id": "challenger-greiman",
+      "label": "Greiman koláž",
+      "verdict": "declined",
+      "lineage": "April Greiman, 80. léta",
+      "palette": ["#1f8f8c", "#e0218a", "#f4f4f0"],
+      "materials": ["hrubý bitmapový rastr", "video stilly"],
+      "thesis": "Vrstvená digitální koláž se šikmou typografií.",
+      "viewport": "Šikmé vrstvy přes celou obrazovku.",
+      "risk": "Hlučné.",
+      "case": "Prohrává na obou osách: experiment, ne klid.",
+      "kept": "Odvaha v měřítku písma."
+    },
+    {
+      "id": "challenger-blackhole",
+      "label": "Akreční disk",
+      "verdict": "declined",
+      "lineage": "astrofyzika",
+      "palette": ["#000000", "#cfe0ff", "#d8a84a"],
+      "materials": ["shader", "soustředné prstence"],
+      "thesis": "Projekty obíhají kolem černého středu.",
+      "viewport": "Disk přes celou obrazovku.",
+      "risk": "Chladné a efektní.",
+      "case": "Prohrává na obou osách: chladné, kostým.",
+      "kept": "Jen jedna věc v ostrosti, střed drží klid."
+    },
+    {
+      "id": "challenger-vu",
+      "label": "VU metry",
+      "verdict": "declined",
+      "lineage": "nahrávací pult",
+      "palette": ["#f1e9d6", "#111111", "#c0392b"],
+      "materials": ["ručičky za sklem", "ořech"],
+      "thesis": "Řada ručiček, které se naklání do rytmu.",
+      "viewport": "Řada měřáků.",
+      "risk": "Kostým.",
+      "case": "Prohrává na obou osách: nesouvisí s tebou.",
+      "kept": "Pohyb s fyzikou – váha a doběh."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "label": "Standard oboru",
+    "thesis": "Čisté minimalistické portfolio vývojáře, provedené bezchybně.",
+    "palette": ["#ffffff", "#111111", "#2a4bd7"],
+    "materials": ["čistá mřížka", "screenshoty projektů"],
+    "viewport": "Jméno, role, dostupnost, pod tím mřížka projektů.",
+    "risk": "Splyne s ostatními – záměrně."
+  },
+  "steer": true
+}

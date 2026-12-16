@@ -1,0 +1,109 @@
+{
+  "title": "Vyber vizuální svět portfolia",
+  "question": "Kostka přidělila směr Plakátovací plocha. Vezmi ho, vyber alternativu, nebo hoď znovu.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Plakátovací plocha",
+      "kicker": "THE ROLL",
+      "lineage": "Československý filmový plakát 60. let, pražská plakátovací plocha",
+      "thesis": "Každý projekt je filmový plakát nalepený na pražskou plakátovací plochu: vystřižený, přetištěný, přelepený dalším.",
+      "palette": ["#E2382B", "#1D3FBF", "#F3C42E", "#141210", "#E4E2DC"],
+      "materials": ["vystřihovaná koláž", "rastr ofsetu", "přetisk barev", "lepené a strhané vrstvy"],
+      "viewport": "Plakát přes celou obrazovku: obří ručně stříhané VORLÍČEK přes rastrovou fotokoláž, titulky jako u filmu (návrh / kód / Praha 2026), okraje dalších plakátů vykukují pod ním.",
+      "risk": "Při bázlivém provedení to vypadá jako retro kostým; musí to být řemeslo na úrovni skutečného plakátu, ne filtr.",
+      "raised": [
+        {"from": "challenger-ukiyoe", "raise": "Každý plakát se tiskne v soutisku: nejdřív obrys (wireframe), pak barevné desky jedna po druhé, takže je vidět cesta od návrhu ke kódu."},
+        {"from": "challenger-sukeban", "raise": "Plakáty projektů nesou změřené popisky na odkazových linkách k technickým faktům (stack, počet testů, rok)."},
+        {"from": "challenger-segment", "raise": "Neaktivní stavy jsou navržené taky: nepřelepené plakáty zůstávají jako vybledlé, strhané zbytky, ne prázdno."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "Nekonečné plátno",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Figma canvas s multiplayer kurzory",
+      "thesis": "Portfolio jako otevřený soubor ve Figmě: framy projektů na nekonečném plátně, které se dají posouvat a přibližovat.",
+      "palette": ["#1E1E1E", "#2C2C2C", "#0D99FF", "#F24E1E", "#FFFFFF"],
+      "materials": ["framy a výběrové rámečky", "kurzory s menovkami", "měřicí linky"],
+      "viewport": "Šedé plátno, uprostřed frame Petr Vorlíček, kolem framy Journeo, Outlay, Splitee; tvůj kurzor má jmenovku Host.",
+      "risk": "Nejbezpečnější a nejznámější volba: tuhle metaforu používá spousta designérských portfolií."
+    },
+    {
+      "id": "challenger-ikeda",
+      "label": "Datamatika",
+      "verdict": "competitive",
+      "lineage": "Ryoji Ikeda, datamatics",
+      "thesis": "Projekty jako datové pole: čárové kódy, sinusové mřížky a husté monospace sloupce v čisté černé a bílé.",
+      "palette": ["#000000", "#FFFFFF"],
+      "materials": ["vlasové čáry", "canvas generovaný ze seedu", "inverze celého snímku"],
+      "viewport": "Stěna svislých čar, jméno vyskládané z dat, jedna sinusovka prochází polem; při výběru projektu se pole na jeden snímek invertuje.",
+      "case": "Vývojáři se v tom poznají, ale recruiter a klient hůř čtou, co Petr dělá; drží jen jednu osu.",
+      "risk": "Monochrom je blízko současnému webu a strobování může únavit."
+    },
+    {
+      "id": "challenger-ukiyoe",
+      "label": "Soutisk dřevořezu",
+      "verdict": "declined",
+      "lineage": "ukiyo-e, soutisk po barevných deskách",
+      "thesis": "Stránka se skládá deskou po desce kolem jedné obrysové kresby.",
+      "palette": ["#22346B", "#C8423A", "#6B4A2E", "#EDE4D0"],
+      "materials": ["obrysová deska", "plochy pigmentu", "bokaši přechod"],
+      "viewport": "Obrysová vlna, do které postupně dopadají barevné desky.",
+      "case": "Publikum s tím nemá žádné spojení s Prahou ani frontendem.",
+      "risk": "Japonský kostým bez vztahu k Petrovi.",
+      "kept": "Soutisk jako cesta od návrhu ke kódu."
+    },
+    {
+      "id": "challenger-sukeban",
+      "label": "Kódovaná uniforma",
+      "verdict": "declined",
+      "lineage": "sukeban, dress code jako dokument",
+      "thesis": "Oblečení jako anotovaný dokument s odkazovými linkami.",
+      "palette": ["#1C2547", "#F4F4F0", "#B8312F"],
+      "materials": ["serž", "odkazové linky", "pruhy na límci"],
+      "viewport": "Figura s měřenými popisky.",
+      "case": "Bez vazby na produkt i publikum.",
+      "risk": "Nesrozumitelná metafora.",
+      "kept": "Změřené anotace na odkazových linkách."
+    },
+    {
+      "id": "challenger-segment",
+      "label": "Sedmisegment",
+      "verdict": "declined",
+      "lineage": "budíky, cenové totemy, tabule",
+      "thesis": "Celý web jedním segmentovým písmem.",
+      "palette": ["#FF2A1A", "#0B0B0B", "#2A0E0B"],
+      "materials": ["LED segmenty", "duchové segmenty"],
+      "viewport": "Obří červené digitální hodiny s pražským časem.",
+      "case": "Gimmick, který neunese obsah case studies.",
+      "risk": "Čitelnost delších textů.",
+      "kept": "Navržené neaktivní stavy."
+    },
+    {
+      "id": "challenger-ribbon",
+      "label": "Stuha původu",
+      "verdict": "declined",
+      "lineage": "muzejní provenience",
+      "thesis": "Jedna stuha vede životem objektu.",
+      "palette": ["#B0292B", "#E8DFCB", "#8A8A86"],
+      "materials": ["hedvábná stuha", "razítka"],
+      "viewport": "Červená stuha jako časová osa.",
+      "case": "Muzejní tón, žádná identifikace publika.",
+      "risk": "Příliš akademické.",
+      "kept": "Jedna souvislá linka napříč stránkou."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "label": "Standard kategorie",
+    "thesis": "Čisté minimalistické portfolio vývojáře, provedené bezchybně.",
+    "palette": ["#FFFFFF", "#0A0A0A", "#2B5BD7"],
+    "materials": ["čistá mřížka", "screenshoty produktů"],
+    "viewport": "Jméno, role, seznam projektů, kontakt.",
+    "risk": "Záměrně k nerozeznání od konkurence, a blízko tomu, co už máš."
+  },
+  "steer": true
+}

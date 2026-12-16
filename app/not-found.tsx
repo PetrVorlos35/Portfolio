@@ -1,18 +1,28 @@
-export default function NotFound() {
-  return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-white text-center px-4">
-      {/* Pozadí stejné jako na Home */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-[400px] bg-accent/15 rounded-full blur-[100px] -z-10 pointer-events-none" />
+"use client";
 
-      <h1 className="text-9xl font-extrabold text-gray-200">404</h1>
-      
-      <h2 className="text-2xl font-bold text-gray-900 mt-4 mb-2">
-        Tady nic není
-      </h2>
-      
-      <p className="text-gray-500 mb-8 max-w-md">
-        Stránka, kterou hledáš, neexistuje. Možná ses jen překlikl.
-      </p>
+import { LiveContact, LiveNav, Btn } from "@/components/live/Shell";
+import { useLanguage } from "@/context/LanguageContext";
+
+const COPY = {
+  cs: { title: "Tady nic není", text: "Stránka se přesunula, nebo je v adrese překlep.", home: "Na úvodní stránku" },
+  en: { title: "Nothing here", text: "The page has moved, or there is a typo in the address.", home: "Go to the homepage" },
+};
+
+export default function NotFound() {
+  const c = COPY[useLanguage().language];
+  return (
+    <div className="live lc lc--journeo">
+      <LiveNav />
+      <main id="home">
+        <div className="lc-head">
+          <h1>404</h1>
+          <div>
+            <p className="lc-tag">{c.title}. {c.text}</p>
+            <div className="lv-row"><Btn href="/" solid>{c.home}</Btn></div>
+          </div>
+        </div>
+        <LiveContact />
+      </main>
     </div>
   );
 }

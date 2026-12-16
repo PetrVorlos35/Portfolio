@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import { DM_Sans, JetBrains_Mono, Mona_Sans } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import ScrollProgress from "@/components/ScrollProgress";
+import "./styles-live.css";
 import Analytics from "@/components/Analytics";
 import { LanguageProvider } from "@/context/LanguageContext";
-import { ACCENT_BOOT_SCRIPT } from "@/lib/accent";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "700"],
   variable: "--font-dm-sans",
 });
+
+const mona = Mona_Sans({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-mona" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-jetbrains" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vorlos.eu";
 const title = "Petr Vorlíček · Frontend Developer & UI/UX Designer";
@@ -32,13 +33,13 @@ export const metadata: Metadata = {
     title,
     description,
     locale: "cs_CZ",
-    // og:image is supplied by app/opengraph-image.tsx (file-based convention)
+    // og:image is supplied by app/opengraph-image.png (file-based convention)
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    // twitter:image is supplied by app/twitter-image.tsx
+    // twitter:image is supplied by app/twitter-image.png
   },
   robots: {
     index: true,
@@ -52,20 +53,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // suppressHydrationWarning: the accent boot script may set inline CSS
-    // variables on <html> before React hydrates.
-    <html lang="cs" className={dmSans.variable} suppressHydrationWarning>
-      <head>
-        {/* Apply a visitor's stored accent before first paint. */}
-        <script dangerouslySetInnerHTML={{ __html: ACCENT_BOOT_SCRIPT }} />
-      </head>
+    <html lang="cs" className={`${dmSans.variable} ${mona.variable} ${jetbrains.variable}`}>
       <body className={`${dmSans.className} bg-white text-black antialiased w-full overflow-x-hidden`}>
         <LanguageProvider>
           <a href="#home" className="skip-link">Skip to content</a>
           {/* Own cookie-less tracking (lib/analytics.ts), served by the VPS. */}
           <Analytics />
-          <ScrollProgress />
-          <Navbar />
           {children}
         </LanguageProvider>
       </body>

@@ -1,0 +1,94 @@
+"use client";
+
+import { useEffect, useState, type CSSProperties } from "react";
+import Link from "next/link";
+import { track } from "@/lib/analytics";
+import { useLanguage } from "@/context/LanguageContext";
+import { CASES, caseBy } from "@/content/cases";
+import { FIGURES } from "./figures";
+import { Btn, LiveContact, LiveNav } from "./Shell";
+import JourneoDemo from "./JourneoDemo";
+import BookdDemo, { SHOP_COLORS } from "./BookdDemo";
+import SplitDemo from "./SplitDemo";
+import SubsDemo from "./SubsDemo";
+
+const COPY = {
+  cs: { open: "Otevřít aplikaci", code: "Kód na GitHubu", back: "Všechny projekty", cv: "Zpět na CV", next: "Další projekt" },
+  en: { open: "Open the app", code: "Code on GitHub", back: "All projects", cv: "Back to CV", next: "Next project" },
+};
+
+export default function LiveCase({ slug }: { slug: string }) {
+  const { language } = useLanguage();
+  const c = COPY[language];
+  const study = caseBy(slug)!;
+  const t = study[language];
+  const next = CASES[(CASES.indexOf(study) + 1) % CASES.length];
+  const [shop, setShop] = useState(SHOP_COLORS[0].hex);
+
+  // Read `?from=cv` on the client so the page itself can stay static.
+  const [fromCV, setFromCV] = useState(false);
+  /* eslint-disable react-hooks/set-state-in-effect -- one-time read of location.search */
+  useEffect(() => {
+    const cv = new URLSearchParams(window.location.search).get("from") === "cv";
+    setFromCV(cv);
+    track("case_study_view", { slug, source: cv ? "cv" : "portfolio" });
+  }, [slug]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  return (
+    <div className={`live lc lc--${slug}`} style={{ "--shop": shop } as CSSProperties}>
+      <LiveNav />
+      <main id="home">
+        <header className="lc-head">
+          <Link className="lc-back" href={fromCV ? "/cv" : `/#${slug}`}>{fromCV ? c.cv : c.back}</Link>
+          <h1>{study.title}</h1>
+          <div className="lc-intro">
+            <p className="lc-tag">{t.tagline}</p>
+            <div className="lv-row">
+              <Btn href={study.live} solid>{c.open}</Btn>
+              {study.repo && <Btn href={study.repo}>{c.code}</Btn>}
+            </div>
+          </div>
+          <dl>
+            {t.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+          <div className="lc-demo">
+            {slug === "journeo" && <JourneoDemo />}
+            {slug === "bookd" && <BookdDemo color={shop} onColor={setShop} />}
+            {slug === "splitee" && <SplitDemo />}
+            {slug === "outlay" && <SubsDemo />}
+            <p>{t.demo}</p>
+          </div>
+        </header>
+
+        <article className="lc-body">
+          {t.chapters.map((ch) => {
+            const Figure = ch.figure && FIGURES[ch.figure];
+            return (
+              <section key={ch.title} className={ch.figure ? "is-figure" : ch.images?.length === 1 && ch.images[0].h > ch.images[0].w * 0.8 ? "is-side" : ""}>
+                <h2>{ch.title}</h2>
+                <div className="lc-text">{ch.text.map((x) => <p key={x}>{x}</p>)}</div>
+                {Figure && <Figure />}
+                {ch.images && (
+                  <div className={`lc-imgs lc-imgs--${ch.images.length}`}>
+                    {ch.images.map((i) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={i.src} src={i.src} width={i.w} height={i.h} alt={i.alt} loading="lazy" />
+                    ))}
+                  </div>
+                )}
+              </section>
+            );
+          })}
+        </article>
+
+        <Link href={`/projects/${next.slug}`} className={`lc-next lc--${next.slug}`}>
+          <span>{c.next}</span>
+          <strong>{next.title}</strong>
+          <span>{next[language].tagline}</span>
+        </Link>
+        <LiveContact />
+      </main>
+    </div>
+  );
+}

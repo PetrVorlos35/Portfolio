@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import CVView from "@/components/CVView";
+import Resume from "@/components/live/Resume";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vorlos.eu";
 const title = "Petr Vorlíček · CV";
 const description =
-  "Životopis Petra Vorlíčka, frontend vývojáře a UI/UX designéra z Prahy — vzdělání, dovednosti a vybrané projekty.";
+  "Životopis Petra Vorlíčka, frontend vývojáře a UI/UX designéra z Prahy. Projekty, dovednosti, vzdělání a PDF ke stažení.";
 
 export const metadata: Metadata = {
   title,
@@ -24,5 +24,5 @@ export const metadata: Metadata = {
 };
 
 export default function CVPage() {
-  return <CVView />;
+  return <Resume />;
 }

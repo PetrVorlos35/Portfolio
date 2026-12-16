@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { caseStudies } from "@/content/caseStudies";
+import { CASES } from "@/content/cases";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vorlos.eu";
 
@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
-    ...Object.keys(caseStudies).map((slug) => ({
+    ...CASES.map(({ slug }) => ({
       url: `${siteUrl}/projects/${slug}`,
       lastModified: new Date(),
       changeFrequency: "yearly" as const,

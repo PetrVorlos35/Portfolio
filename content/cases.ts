@@ -1,0 +1,148 @@
+// Case studies for the "Naživo" design. Facts come from the repos (commits,
+// migrations, tests), so keep them in step when a project changes.
+import { nbsp } from "@/lib/nbsp";
+import type { FIGURES } from "@/components/live/figures";
+
+type Img = { src: string; w: number; h: number; alt: string };
+export type Chapter = {
+  title: string;
+  text: string[];
+  figure?: keyof typeof FIGURES;
+  images?: Img[];
+};
+export type CaseText = {
+  tagline: string;
+  demo: string;
+  facts: [string, string][];
+  chapters: Chapter[];
+};
+export type Case = { slug: string; title: string; live: string; repo?: string; cs: CaseText; en: CaseText };
+
+const img = (name: string, w: number, h: number, alt: string): Img => ({ src: `/redesign/${name}.webp`, w, h, alt });
+
+export const CASES: Case[] = nbsp<Case[]>([
+  {
+    slug: "journeo",
+    title: "Journeo",
+    live: "https://journeo.vorlos.eu",
+    repo: "https://github.com/PetrVorlos35/Journeov2",
+    cs: {
+      tagline: "Plánovač výletů pro partu. Program, balení, mapa a společné peníze jsou v jednom výletu, ke kterému mají přístup všichni.",
+      demo: "Zmenšený výlet s vymyšlenými daty. Přepněte záložku a něco dopište.",
+      facts: [["Co jsem dělal", "Návrh, web, server i databázi"], ["Kdy", "Od května 2026, pořád pokračuje"], ["Postaveno na", "React, Express, MariaDB, MapLibre"], ["Stav", "Běží a je zdarma"]],
+      chapters: [
+        { title: "Od maturity k přepisu", text: ["První Journeo byla moje maturitní práce. V květnu 2026 jsem založil nový repozitář a napsal ho znovu od základu.", "Problém zůstal stejný. Plán výletu je v chatu, útraty v tabulce, rezervace v něčím mailu a den před odjezdem se všichni ptají na to samé."] },
+        { title: "Výlet jako zápisník", text: ["Každý den má svoji stránku. Nad ní je pás dnů, vedle záložky na balení, odkazy, mapu a rozpočet.", "Na telefonu se ze záložek stane spodní lišta. Doprostřed jsem dal tlačítko na výdaj, protože ten člověk zapisuje ve stoje u pokladny."], images: [img("journeo-mobil", 780, 1425, "Stejný výlet na telefonu se spodní lištou")] },
+        { title: "Dva přepisují totéž", text: ["Výlet upravuje víc lidí najednou. Bez pojistky by pozdější uložení tiše smazalo to předchozí.", "Každý výlet má proto číslo verze. Server přijme změnu, jen když vychází z té poslední. Jinak ji odmítne a ukáže, co mezitím napsal ten druhý."], figure: "conflict" },
+        { title: "Peníze v cizí měně", text: ["Výdaj jde zapsat ve třiceti měnách. Přepočítá se kurzem Evropské centrální banky ze dne, kdy vznikl, takže stará večeře nezdraží, když se pohne kurz.", "Na konci Journeo navrhne, kdo komu kolik pošle. Samo peníze neposílá."], images: [img("journeo-penize", 1300, 1150, "Vyrovnání výdajů: kdo komu kolik dluží")] },
+        { title: "Stěhování na vlastní server", text: ["Do konce listopadu běželo Journeo na Vercelu. Teď běží na mém serveru ve Frankfurtu. Nová verze se nasadí sama po nahrání kódu na GitHub a databáze se každou noc zálohuje.", "Přihlášení jsem psal taky sám: heslo, účet Google a jednorázový kód do e-mailu."] },
+        { title: "Co přijde teď", text: ["Píšu mobilní aplikaci v Expu. Do té doby jde web přidat na plochu telefonu a celý výlet stáhnout do PDF pro chvíle bez signálu."] },
+      ],
+    },
+    en: {
+      tagline: "A trip planner for groups of friends. The plan, packing, map and shared money live in one trip that everyone can open.",
+      demo: "A miniature trip with made-up data. Switch a tab and add something.",
+      facts: [["What I did", "Design, web, server and database"], ["When", "Since May 2026, still going"], ["Built with", "React, Express, MariaDB, MapLibre"], ["Status", "Live and free"]],
+      chapters: [
+        { title: "From school project to rewrite", text: ["The first Journeo was my final school project. In May 2026 I opened a new repository and wrote it again from scratch.", "The problem stayed the same. The plan is in a chat, the spending in a spreadsheet, the booking in somebody's inbox, and the day before you leave everyone asks the same question."] },
+        { title: "A trip as a notebook", text: ["Each day has its own page. Above it is a strip of days, beside it tabs for packing, links, the map and the budget.", "On a phone the tabs become a bottom bar. I put the expense button in the middle, because people log expenses standing at the till."], images: [img("journeo-mobil", 780, 1425, "The same trip on a phone with a bottom bar")] },
+        { title: "Two people, one edit", text: ["Several people edit a trip at once. Without a safeguard, the later save would silently wipe the earlier one.", "So every trip has a version number. The server accepts a change only if it is based on the latest one. Otherwise it refuses and shows what the other person wrote."], figure: "conflict" },
+        { title: "Money in foreign currencies", text: ["An expense can be in any of thirty currencies. It is converted at the European Central Bank rate for the day it happened, so an old dinner doesn't get pricier when the rate moves.", "At the end Journeo suggests who sends what to whom. It doesn't move any money itself."], images: [img("journeo-penize", 1300, 1150, "Settling up: who owes whom")] },
+        { title: "Moving to my own server", text: ["Until the end of November Journeo ran on Vercel. Now it runs on my server in Frankfurt. A new version deploys itself after a push to GitHub and the database is backed up every night.", "I wrote the sign-in myself too: password, Google account and a one-time code by e-mail."] },
+        { title: "What's next", text: ["I'm writing a mobile app in Expo. Until then the site can be added to a phone's home screen, and the whole trip downloads as a PDF for places without signal."] },
+      ],
+    },
+  },
+  {
+    slug: "bookd",
+    title: "bookd",
+    live: "https://bookd.cz",
+    cs: {
+      tagline: "Rezervační systém pro barbery a další lidi, kteří prodávají svůj čas.",
+      demo: "Zkrácená rezervace ve vymyšleném podniku. Objednejte se na prvním telefonu, na druhém to uvidí barber.",
+      facts: [["Co jsem dělal", "Návrh, kód, značku i provoz"], ["Kdy", "Od prosince 2026"], ["Postaveno na", "Next.js, TypeScript, Postgres, Drizzle"], ["Stav", "Běží, registrace na pozvání"]],
+      chapters: [
+        { title: "Telefon v jedné ruce", text: ["bookd píšu pro dva barbery z Ústí. Mezi klienty mají pár vteřin a jednu volnou ruku a podle toho vypadá kalendář.", "Nahoře je, kolik dnes vydělají a kde mají díru. Pod tím člověk, který právě sedí na křesle, a dvě velká tlačítka: Hotovo a Nepřišel."], images: [img("bookd-telefony", 1220, 1400, "Stránka podniku a kalendář barbera na dvou telefonech")] },
+        { title: "Dva lidi, jeden termín", text: ["Ověřit volno v aplikaci nestačí, když dva lidé kliknou ve stejnou vteřinu. Poslední slovo má databáze.", "V Postgresu je pravidlo, že se rezervace jednoho barbera nesmí překrývat. Druhý zápis spadne a zákazník dostane nabídku jiného času."], figure: "race" },
+        { title: "Barvu si vybere majitel", text: ["Každý podnik má vlastní stránku a vlastní barvu. Někdo si vybere světle žlutou a bílý text na ní pak nikdo nepřečte.", "bookd proto barvu ztmavuje po malých krocích, dokud kontrast nevyjde aspoň na 4,5 : 1. Testy to hlídají ve všech kombinacích stylů."], figure: "contrast" },
+        { title: "Různé podniky, jedna aplikace", text: ["Barbershop a nehtové studio nechtějí vypadat stejně. Majitel si vybere styl, písmo, rohy a pořadí sekcí a vedle toho vidí živý náhled.", "Zákazník si nezakládá účet. Vybere službu, den a čas, nechá kontakt a z odkazu v e-mailu může termín přesunout nebo zrušit."], images: [img("bookd-styly", 1800, 1105, "Výběr stylu a barvy stránky podniku")] },
+        { title: "Logo je rozvrh", text: ["Dvě o uprostřed jména jsou dva termíny. Plné je obsazené, prázdné volné. Samotná dvojice slouží jako ikona aplikace."], figure: "logo" },
+        { title: "Co ještě chybí", text: ["Registrace je zatím na pozvání, aby si první podniky mohly všechno v klidu vyzkoušet. Platby v aplikaci ještě nejsou."] },
+      ],
+    },
+    en: {
+      tagline: "A booking system for barbers and other people who sell their time.",
+      demo: "A shortened booking at a made-up shop. Book on the first phone, the barber sees it on the second.",
+      facts: [["What I did", "Design, code, brand and hosting"], ["When", "Since December 2026"], ["Built with", "Next.js, TypeScript, Postgres, Drizzle"], ["Status", "Live, invite only"]],
+      chapters: [
+        { title: "A phone in one hand", text: ["I'm writing bookd for two barbers from Ústí. Between clients they have a few seconds and one free hand, and the calendar is shaped by that.", "At the top is what they'll earn today and where the gap is. Below it the person in the chair right now and two big buttons: Done and No-show."], images: [img("bookd-telefony", 1220, 1400, "A shop's page and the barber's calendar on two phones")] },
+        { title: "Two people, one slot", text: ["Checking availability in the app isn't enough when two people tap in the same second. The database has the last word.", "Postgres holds a rule that one barber's bookings can't overlap. The second insert fails and the customer is offered another time."], figure: "race" },
+        { title: "The owner picks the colour", text: ["Every shop has its own page and its own colour. Someone will pick light yellow, and nobody can read white text on that.", "So bookd darkens the colour in small steps until the contrast reaches at least 4.5 : 1. Tests check it for every combination of styles."], figure: "contrast" },
+        { title: "Different shops, one app", text: ["A barbershop and a nail studio don't want to look alike. The owner picks a style, typeface, corners and section order, with a live preview alongside.", "Customers don't create an account. They pick a service, day and time, leave a contact, and can move or cancel from the link in the e-mail."], images: [img("bookd-styly", 1800, 1105, "Choosing a style and colour for the shop's page")] },
+        { title: "The logo is a schedule", text: ["The two o's in the name are two appointments. The full one is booked, the empty one is free. On their own they are the app icon."], figure: "logo" },
+        { title: "What's still missing", text: ["Sign-up is by invitation for now, so the first shops can try everything in peace. There are no payments in the app yet."] },
+      ],
+    },
+  },
+  {
+    slug: "splitee",
+    title: "Splitee",
+    live: "https://splitee.vorlos.eu",
+    repo: "https://github.com/PetrVorlos35/splitee",
+    cs: {
+      tagline: "Dělení výdajů v partě, které vypadá jako poštovní složenka.",
+      demo: "Přidejte pár výdajů a pak utrhněte ústřižek.",
+      facts: [["Co jsem dělal", "Obrazovky, vzhled, hosty a vyrovnání"], ["Kdy", "Září 2026"], ["Postaveno na", "Next.js, Convex, Vitest"], ["Stav", "Běží na telefonu i z plochy"]],
+      chapters: [
+        { title: "Základ napsal kamarád", text: ["Splitee není celé moje. Kamarád navrhl datový model, výpočet podílů a napsal k nim testy.", "Já jsem na hotový backend postavil obrazovky pro výdaje a dluhy, vymyslel vzhled, přidal hosty a nové vyrovnání. S jeho souhlasem provozuju vlastní verzi."] },
+        { title: "Složenka", text: ["Výdaj je vyplněný řádek tiskopisu, dluh je ústřižek s perforací. Když ho vyrovnáte, utrhne se.", "Barvy mají jen lidé a tlačítka. Jestli dlužíte, nebo dluží vám, poznáte ze slov a znaménka, takže to funguje i pro toho, kdo nerozezná červenou od zelené."], images: [img("splitee-1", 640, 1386, "Přehled party ve Splitee"), img("splitee-2", 640, 1386, "Výdaje zapsané jako řádky složenky"), img("splitee-3", 640, 1386, "Ústřižky s dluhy")] },
+        { title: "Sto korun na tři", text: ["Beze zbytku to nejde. Částky se proto ukládají jako celé haléře a ty zbylé dostanou první lidé v pořadí. Součet pak vždycky sedí.", "Tohle je kamarádova část a celé vyrovnání na ní stojí."], figure: "cents" },
+        { title: "Míň převodů", text: ["Nejdřív se spočítá, kdo je celkem v plusu a kdo v minusu. Potom aplikace hledá dvojice, které se vyruší přesně. Zbytek doplatí největší dlužník největšímu věřiteli.", "Pěti lidem tak stačí nejvýš čtyři převody. Občas pošlete peníze někomu, s kým jste nic neplatili, proto jde rozkliknout, proč to tak vyšlo."] },
+        { title: "Jeden se vždycky nezaregistruje", text: ["Přidáte ho jménem jako hosta a píšete výdaje za něj. Když se později přihlásí, převezme si svoji historii.", "Přepis hosta na skutečný účet proběhne najednou ve všech výdajích i platbách. Buď se povede celý, nebo vůbec."] },
+      ],
+    },
+    en: {
+      tagline: "Bill splitting for a group of friends that looks like a Czech postal order.",
+      demo: "Add a few expenses, then tear off a slip.",
+      facts: [["What I did", "Screens, look, guests and settling up"], ["When", "September 2026"], ["Built with", "Next.js, Convex, Vitest"], ["Status", "Live, installs to the home screen"]],
+      chapters: [
+        { title: "A friend laid the groundwork", text: ["Splitee isn't all mine. A friend designed the data model, the share calculations and the tests for them.", "On top of his finished backend I built the expense and debt screens, came up with the look, and added guests and a new way of settling up. I run my own version with his blessing."] },
+        { title: "The postal order", text: ["An expense is a filled-in line on a form, a debt is a perforated slip. Settle it and it tears off.", "Only people and buttons get colour. Whether you owe or are owed is in the words and the sign, so it also works for someone who can't tell red from green."], images: [img("splitee-1", 640, 1386, "Group overview in Splitee"), img("splitee-2", 640, 1386, "Expenses written as lines on a form"), img("splitee-3", 640, 1386, "Debt slips")] },
+        { title: "A hundred crowns by three", text: ["It doesn't divide. So amounts are stored as whole hellers and the leftover ones go to the first people in order. The total always adds up.", "This is my friend's part, and all of the settling up rests on it."], figure: "cents" },
+        { title: "Fewer transfers", text: ["First it works out who is up and who is down overall. Then it looks for pairs that cancel out exactly. For the rest, the biggest debtor pays the biggest creditor.", "Five people need four transfers at most. Sometimes you pay someone you never shared a bill with, so you can open an explanation of why."] },
+        { title: "Somebody never signs up", text: ["Add them by name as a guest and log expenses for them. If they sign in later, they take over their history.", "Turning a guest into a real account happens in one go across all expenses and payments. It either works completely or not at all."] },
+      ],
+    },
+  },
+  {
+    slug: "outlay",
+    title: "Outlay",
+    live: "https://outlay.vorlos.eu",
+    repo: "https://github.com/PetrVorlos35/outlay",
+    cs: {
+      tagline: "Přehled předplatných, který se ozve dřív, než vám odejdou peníze.",
+      demo: "Služby i ceny jsou vymyšlené. Vypínejte a zapínejte.",
+      facts: [["Co jsem dělal", "Návrh, web i backend"], ["Kdy", "Od června 2026"], ["Postaveno na", "Next.js, Convex, next-intl"], ["Stav", "Běží česky i anglicky"]],
+      chapters: [
+        { title: "Minuta na založení", text: ["Předplatné si člověk založí za minutu a pak na něj zapomene. Outlay je ukáže všechna pohromadě, spočítá měsíc a u každého odpočítává dny do další platby."], images: [img("outlay-karta", 720, 1214, "Přehled předplatných v aplikaci Outlay")] },
+        { title: "Týden, měsíc, rok", text: ["Každá služba účtuje jinak a některé v eurech nebo dolarech. Aby šly sečíst, převádí se všechno na měsíc a na jednu měnu."], figure: "cycles" },
+        { title: "Jeden e-mail, ne tři", text: ["Připomínky posílá naplánovaná úloha. U každého předplatného si pamatuje, ke kterému datu už psala, takže když se spustí znovu, nic nepošle podruhé."] },
+        { title: "Tiché zdražení", text: ["Když u služby změníte cenu, Outlay si nechá i tu starou a ukáže rozdíl. O stovku dražší hudba se tak neztratí v součtu."] },
+        { title: "Schválně jinak než Journeo", text: ["V Journeu jsem si server psal sám. Tady jsem chtěl zkusit opak, proto Convex: data se v prohlížeči obnovují sama a schéma, funkce i přihlášení jsou v jednom projektu.", "Nemusel jsem psát API ani hlídat, kdy se mají data načíst znovu. Cenou je, že aplikace stojí na jedné cizí službě."] },
+      ],
+    },
+    en: {
+      tagline: "A list of your subscriptions that speaks up before the money leaves.",
+      demo: "Services and prices are made up. Switch them on and off.",
+      facts: [["What I did", "Design, web and backend"], ["When", "Since June 2026"], ["Built with", "Next.js, Convex, next-intl"], ["Status", "Live in Czech and English"]],
+      chapters: [
+        { title: "A minute to sign up", text: ["You start a subscription in a minute and then forget about it. Outlay shows all of them together, adds up the month and counts the days to each next payment."], images: [img("outlay-karta", 720, 1214, "Subscription overview in Outlay")] },
+        { title: "Week, month, year", text: ["Every service bills differently, some in euros or dollars. To add them up, everything is converted to a month and to one currency."], figure: "cycles" },
+        { title: "One e-mail, not three", text: ["A scheduled job sends the reminders. For each subscription it remembers which date it already wrote about, so running it again sends nothing twice."] },
+        { title: "Quiet price rises", text: ["When you change a price, Outlay keeps the old one and shows the difference. Music that got a hundred crowns dearer doesn't vanish in the total."] },
+        { title: "The opposite of Journeo on purpose", text: ["For Journeo I wrote the server myself. Here I wanted to try the opposite, hence Convex: data refreshes in the browser by itself, and the schema, functions and sign-in sit in one project.", "I didn't have to write an API or track when to reload data. The price is that the app rests on one outside service."] },
+      ],
+    },
+  },
+]);
+export const caseBy = (slug: string) => CASES.find((c) => c.slug === slug);
