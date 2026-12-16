@@ -2,11 +2,10 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { BigName } from "./Logo";
-import { Btn, EMAIL, LiveContact, LiveNav } from "./Shell";
+import { Btn, LiveContact, LiveNav } from "./Shell";
+import Hero from "./Hero";
 import { nbsp } from "@/lib/nbsp";
-import { CASES, caseBy } from "@/content/cases";
-import RouteDemo from "./RouteDemo";
+import { caseBy } from "@/content/cases";
 import IgStrip from "./IgStrip";
 import JourneoDemo from "./JourneoDemo";
 import BookdDemo, { SHOP_COLORS } from "./BookdDemo";
@@ -17,11 +16,6 @@ import About from "./About";
 
 const COPY = nbsp({
   cs: {
-    lead: "Webové aplikace kreslím, programuju a pak je taky provozuju.",
-    status: "Pracuju na volné noze a studuju na VŠE v Praze.",
-    write: "Napsat mi",
-    toy: "Mapa je jen na hraní. Naklikejte si po Evropě trasu a nechte ji zkrátit.",
-    jump: "Níž si můžete osahat:",
     story: "Jak to vznikalo",
     open: "Otevřít aplikaci",
     journeo: [
@@ -51,11 +45,6 @@ const COPY = nbsp({
     ],
   },
   en: {
-    lead: "I draw web apps, code them, and then keep them running.",
-    status: "I work freelance and study in Prague.",
-    write: "Write to me",
-    toy: "The map is just for fun. Click a route around Europe and have it shortened.",
-    jump: "Further down you can try:",
     story: "How it was made",
     open: "Open the app",
     journeo: [
@@ -113,23 +102,7 @@ export default function LiveHome() {
     <div className="live">
       <LiveNav home />
       <main id="home">
-        <section className="lv-hero">
-          <div className="lv-hero__text">
-            <h1><BigName /></h1>
-            <p className="lv-lead">{c.lead}</p>
-            <p className="lv-status">{c.status}</p>
-            <div className="lv-row">
-              <a className="lv-btn lv-btn--solid" href={`mailto:${EMAIL}`}>{c.write}</a>
-            </div>
-            <div className="lv-hero__app">
-              <p>{c.jump}</p>
-              <p className="lv-links">
-                {CASES.map((x) => <a key={x.slug} href={`#${x.slug}`}>{x.title}</a>)}
-              </p>
-            </div>
-          </div>
-          <RouteDemo note={c.toy} />
-        </section>
+        <Hero />
 
         <Project slug="journeo" text={c.journeo}><JourneoDemo /></Project>
 

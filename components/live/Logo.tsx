@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 /**
  * The mark: a rounded P wearing the háček from „Vorlíček“, which is also the V.
  * P takes currentColor, the háček takes --hk. app/icon.svg holds the same shapes.
@@ -19,19 +23,32 @@ export function Logo({ className = "" }: { className?: string }) {
 
 /** „Petr Vorlíček“ for the hero: real text, only the háček above c is drawn like in the mark. */
 export function BigName() {
+  // The hop runs to its end once started, so leaving with the mouse never cuts it short.
+  const [hop, setHop] = useState(false);
   return (
     <>
       Petr{" "}
-      <span className="nm">
+      <span className="nm" onPointerEnter={() => setHop(true)}>
         Vorlí
         <span className="nm-c">
           <span>č</span>
-          <svg viewBox="18.75 4.75 26.5 14.8" aria-hidden="true" focusable="false">
-            <path d={HACEK_PATH} {...stroke} />
-          </svg>
+          <i className="nm-hk">
+            <svg className={hop ? "is-hop" : ""} onAnimationEnd={() => setHop(false)} viewBox="18.75 4.75 26.5 14.8" aria-hidden="true" focusable="false">
+              <path d={HACEK_PATH} {...stroke} />
+            </svg>
+          </i>
         </span>
         ek
       </span>
     </>
+  );
+}
+
+/** The háček on its own, used as a „down“ arrow. */
+export function Hacek({ className = "" }: { className?: string }) {
+  return (
+    <svg className={`hacek ${className}`} viewBox="18.75 4.75 26.5 14.8" aria-hidden="true" focusable="false">
+      <path d={HACEK_PATH} {...stroke} />
+    </svg>
   );
 }
