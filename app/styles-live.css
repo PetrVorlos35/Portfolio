@@ -1225,6 +1225,32 @@ button.sp-btn:hover { background: #6b1d50; }
 }
 @media (prefers-reduced-motion: reduce) { .live :is(.hacek, .nm-hk, .nm-c svg, .hn-tabs a) { animation: none !important; } }
 
+/* ---- Consent with Clarity and the privacy page ---- */
+.lv-privacy { display: inline-block; margin-top: 30px; padding: 8px 0; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
+.ck { position: fixed; z-index: 30; left: 20px; bottom: 20px; width: min(430px, calc(100vw - 24px)); padding: 20px 22px 22px; border-radius: 20px; background: #fffdf6; color: #12163a; box-shadow: 0 0 0 1.5px #12163a1f, 0 24px 60px -20px #12163a99; font: 400 16px/1.45 var(--font-mona), system-ui, sans-serif; animation: ck-in 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes ck-in { from { translate: 0 110%; } }
+.ck h2 { margin-bottom: 6px; font-size: 20px; font-weight: 800; font-stretch: 108%; letter-spacing: -0.02em; line-height: 1.2; }
+.ck a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ck > div, .pv-pick > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.ck button, .pv-pick button { min-height: 48px; border-radius: 12px; border: 2px solid #12163a; font-size: 17px; font-weight: 700; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.ck button:hover, .pv-pick button:hover, .pv-pick button[aria-pressed="true"] { background: #12163a; color: #fffdf6; }
+.ck :focus-visible { outline: 3px solid #ff7a45; outline-offset: 2px; }
+@media (max-width: 640px) { .ck { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 16px 18px 18px; font-size: 15px; } .ck > div { margin-top: 12px; } }
+@media (prefers-reduced-motion: reduce) { .ck { animation: none; } }
+@media print { .ck { display: none; } }
+.pv { min-height: 100svh; background: #fffdf6; }
+.pv main { max-width: 800px; margin: 0 auto; padding: 130px var(--pad) 90px; }
+.live.pv h1 { font-size: clamp(44px, 8vw, 104px); }
+.pv-lead { margin: 22px 0 14px; font-size: 22px; line-height: 1.4; }
+.pv section { padding: 30px 0 6px; }
+.live.pv h2 { margin-bottom: 10px; font-size: 27px; letter-spacing: -0.025em; line-height: 1.15; }
+.pv section > p + p { margin-top: 12px; }
+.pv #kontakt { margin-top: 40px; }
+.pv main a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.pv-pick { margin-top: 20px; padding: 20px; border-radius: 16px; background: #ffd84d; }
+.pv-pick > p { font-weight: 700; }
+.pv-pick > div { max-width: 360px; }
+
 /* ==================================================================
    Phones only. Desktop rules live above and stay as they are.
    ================================================================== */

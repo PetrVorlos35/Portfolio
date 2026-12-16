@@ -3,6 +3,7 @@ import { DM_Sans, JetBrains_Mono, Mona_Sans } from "next/font/google";
 import "./globals.css";
 import "./styles-live.css";
 import Analytics from "@/components/Analytics";
+import Consent from "@/components/live/Consent";
 import { LanguageProvider } from "@/context/LanguageContext";
 
 const dmSans = DM_Sans({
@@ -60,6 +61,7 @@ export default function RootLayout({
           {/* Own cookie-less tracking (lib/analytics.ts), served by the VPS. */}
           <Analytics />
           {children}
+          <Consent />
         </LanguageProvider>
       </body>
     </html>

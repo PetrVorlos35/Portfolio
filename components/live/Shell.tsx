@@ -15,6 +15,7 @@ const COPY = {
     copy: "Kliknutím adresu zkopírujete",
     copied: "Zkopírováno",
     write: "Otevřít v poště",
+    privacy: "Soukromí a cookies",
   },
   en: {
     nav: { work: "Projects", how: "How I work", about: "About", contact: "Contact" },
@@ -22,6 +23,7 @@ const COPY = {
     copy: "Click to copy the address",
     copied: "Copied",
     write: "Open in mail app",
+    privacy: "Privacy and cookies",
   },
 };
 
@@ -89,6 +91,7 @@ export function LiveContact() {
         <Btn href="https://www.linkedin.com/in/petr-vorlicek">LinkedIn</Btn>
         <Btn href="https://instagram.com/petr.vorel35">Instagram</Btn>
       </div>
+      <Link className="lv-privacy" href="/soukromi">{c.privacy}</Link>
     </section>
   );
 }

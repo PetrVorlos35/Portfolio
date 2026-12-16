@@ -11,7 +11,7 @@ const OPT_OUT_KEY = "vorlos:notrack";
 
 let firstView = true;
 
-function optedOut(): boolean {
+export function optedOut(): boolean {
   try {
     const flag = new URLSearchParams(window.location.search).get("notrack");
     if (flag === "1") localStorage.setItem(OPT_OUT_KEY, "1");

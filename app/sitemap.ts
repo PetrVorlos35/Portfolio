@@ -17,6 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    {
+      url: `${siteUrl}/soukromi`,
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.1,
+    },
     ...CASES.map(({ slug }) => ({
       url: `${siteUrl}/projects/${slug}`,
       lastModified: new Date(),
