@@ -17,6 +17,13 @@ const COPY = {
   en: { open: "Open the app", code: "Code on GitHub", back: "All projects", cv: "Back to CV", next: "Next project" },
 };
 
+/** Turns the first occurrence of the chapter's link word into a link. */
+function linked(text: string, link?: { word: string; href: string }) {
+  const at = link ? text.indexOf(link.word) : -1;
+  if (!link || at < 0) return text;
+  return <>{text.slice(0, at)}<a href={link.href} target="_blank" rel="noopener">{link.word}</a>{text.slice(at + link.word.length)}</>;
+}
+
 export default function LiveCase({ slug }: { slug: string }) {
   const { language } = useLanguage();
   const c = COPY[language];
@@ -67,7 +74,7 @@ export default function LiveCase({ slug }: { slug: string }) {
             return (
               <section key={ch.title} className={ch.figure ? `is-figure is-${ch.figure}` : ch.images?.length === 1 && ch.images[0].h > ch.images[0].w * 0.8 ? "is-side" : ""}>
                 <h2>{ch.title}</h2>
-                <div className="lc-text">{ch.text.map((x) => <p key={x}>{x}</p>)}</div>
+                <div className="lc-text">{ch.text.map((x) => <p key={x}>{linked(x, ch.link)}</p>)}</div>
                 {Figure && <Figure />}
                 {ch.images && (
                   <div className={`lc-imgs lc-imgs--${ch.images.length}`}>

@@ -7,6 +7,8 @@ type Img = { src: string; w: number; h: number; alt: string };
 export type Chapter = {
   title: string;
   text: string[];
+  /** A word in the text that links out. */
+  link?: { word: string; href: string };
   figure?: keyof typeof FIGURES;
   images?: Img[];
 };
@@ -17,8 +19,6 @@ export type CaseText = {
   chapters: Chapter[];
 };
 export type Case = { slug: string; title: string; live: string; repo?: string; cs: CaseText; en: CaseText };
-
-const img = (name: string, w: number, h: number, alt: string): Img => ({ src: `/redesign/${name}.webp`, w, h, alt });
 
 export const CASES: Case[] = nbsp<Case[]>([
   {
@@ -94,11 +94,11 @@ export const CASES: Case[] = nbsp<Case[]>([
       demo: "Přidejte pár výdajů a pak utrhněte ústřižek.",
       facts: [["Co jsem dělal", "Obrazovky, vzhled, hosty a vyrovnání"], ["Kdy", "Září 2026"], ["Postaveno na", "Next.js, Convex, Vitest"], ["Stav", "Běží na telefonu i z plochy"]],
       chapters: [
-        { title: "Základ napsal kamarád", text: ["Splitee není celé moje. Kamarád navrhl datový model, výpočet podílů a napsal k nim testy.", "Já jsem na hotový backend postavil obrazovky pro výdaje a dluhy, vymyslel vzhled, přidal hosty a nové vyrovnání. S jeho souhlasem provozuju vlastní verzi."] },
-        { title: "Složenka", text: ["Výdaj je vyplněný řádek tiskopisu, dluh je ústřižek s perforací. Když ho vyrovnáte, utrhne se.", "Barvy mají jen lidé a tlačítka. Jestli dlužíte, nebo dluží vám, poznáte ze slov a znaménka, takže to funguje i pro toho, kdo nerozezná červenou od zelené."], images: [img("splitee-1", 640, 1386, "Přehled party ve Splitee"), img("splitee-2", 640, 1386, "Výdaje zapsané jako řádky složenky"), img("splitee-3", 640, 1386, "Ústřižky s dluhy")] },
-        { title: "Sto korun na tři", text: ["Beze zbytku to nejde. Částky se proto ukládají jako celé haléře a ty zbylé dostanou první lidé v pořadí. Součet pak vždycky sedí.", "Tohle je kamarádova část a celé vyrovnání na ní stojí."], figure: "cents" },
-        { title: "Míň převodů", text: ["Nejdřív se spočítá, kdo je celkem v plusu a kdo v minusu. Potom aplikace hledá dvojice, které se vyruší přesně. Zbytek doplatí největší dlužník největšímu věřiteli.", "Pěti lidem tak stačí nejvýš čtyři převody. Občas pošlete peníze někomu, s kým jste nic neplatili, proto jde rozkliknout, proč to tak vyšlo."] },
-        { title: "Jeden se vždycky nezaregistruje", text: ["Přidáte ho jménem jako hosta a píšete výdaje za něj. Když se později přihlásí, převezme si svoji historii.", "Přepis hosta na skutečný účet proběhne najednou ve všech výdajích i platbách. Buď se povede celý, nebo vůbec."] },
+        { title: "Základ napsal Dejny", text: ["Splitee není celé moje. Kamarád Dejny navrhl datový model, výpočet podílů a napsal k nim testy.", "Já jsem na hotový backend postavil obrazovky pro výdaje a dluhy, vymyslel vzhled, přidal hosty a nové vyrovnání. S jeho souhlasem provozuju vlastní verzi."], figure: "credit", link: { word: "Dejny", href: "https://dejny.eu" } },
+        { title: "Složenka", text: ["Výdaj je vyplněný řádek tiskopisu, dluh je ústřižek s perforací. Když ho vyrovnáte, utrhne se.", "Barvy mají jen lidé a tlačítka. Jestli dlužíte, nebo dluží vám, poznáte ze slov a znaménka, takže to funguje i pro toho, kdo nerozezná červenou od zelené."], figure: "slip" },
+        { title: "Sto korun na tři", text: ["Beze zbytku to nejde. Částky se proto ukládají jako celé haléře a ty zbylé dostanou první lidé v pořadí. Součet pak vždycky sedí.", "Tohle je Dejnyho část a celé vyrovnání na ní stojí."], figure: "cents" },
+        { title: "Míň převodů", text: ["Nejdřív se spočítá, kdo je celkem v plusu a kdo v minusu. Potom aplikace hledá dvojice, které se vyruší přesně. Zbytek doplatí největší dlužník největšímu věřiteli.", "Pěti lidem tak stačí nejvýš čtyři převody. Občas pošlete peníze někomu, s kým jste nic neplatili, proto jde rozkliknout, proč to tak vyšlo."], figure: "net" },
+        { title: "Jeden se vždycky nezaregistruje", text: ["Přidáte ho jménem jako hosta a píšete výdaje za něj. Když se později přihlásí, převezme si svoji historii.", "Přepis hosta na skutečný účet proběhne najednou ve všech výdajích i platbách. Buď se povede celý, nebo vůbec."], figure: "guest" },
       ],
     },
     en: {
@@ -106,11 +106,11 @@ export const CASES: Case[] = nbsp<Case[]>([
       demo: "Add a few expenses, then tear off a slip.",
       facts: [["What I did", "Screens, look, guests and settling up"], ["When", "September 2026"], ["Built with", "Next.js, Convex, Vitest"], ["Status", "Live, installs to the home screen"]],
       chapters: [
-        { title: "A friend laid the groundwork", text: ["Splitee isn't all mine. A friend designed the data model, the share calculations and the tests for them.", "On top of his finished backend I built the expense and debt screens, came up with the look, and added guests and a new way of settling up. I run my own version with his blessing."] },
-        { title: "The postal order", text: ["An expense is a filled-in line on a form, a debt is a perforated slip. Settle it and it tears off.", "Only people and buttons get colour. Whether you owe or are owed is in the words and the sign, so it also works for someone who can't tell red from green."], images: [img("splitee-1", 640, 1386, "Group overview in Splitee"), img("splitee-2", 640, 1386, "Expenses written as lines on a form"), img("splitee-3", 640, 1386, "Debt slips")] },
-        { title: "A hundred crowns by three", text: ["It doesn't divide. So amounts are stored as whole hellers and the leftover ones go to the first people in order. The total always adds up.", "This is my friend's part, and all of the settling up rests on it."], figure: "cents" },
-        { title: "Fewer transfers", text: ["First it works out who is up and who is down overall. Then it looks for pairs that cancel out exactly. For the rest, the biggest debtor pays the biggest creditor.", "Five people need four transfers at most. Sometimes you pay someone you never shared a bill with, so you can open an explanation of why."] },
-        { title: "Somebody never signs up", text: ["Add them by name as a guest and log expenses for them. If they sign in later, they take over their history.", "Turning a guest into a real account happens in one go across all expenses and payments. It either works completely or not at all."] },
+        { title: "Dejny laid the groundwork", text: ["Splitee isn't all mine. My friend Dejny designed the data model, the share calculations and the tests for them.", "On top of his finished backend I built the expense and debt screens, came up with the look, and added guests and a new way of settling up. I run my own version with his blessing."], figure: "credit", link: { word: "Dejny", href: "https://dejny.eu" } },
+        { title: "The postal order", text: ["An expense is a filled-in line on a form, a debt is a perforated slip. Settle it and it tears off.", "Only people and buttons get colour. Whether you owe or are owed is in the words and the sign, so it also works for someone who can't tell red from green."], figure: "slip" },
+        { title: "A hundred crowns by three", text: ["It doesn't divide. So amounts are stored as whole hellers and the leftover ones go to the first people in order. The total always adds up.", "This is Dejny's part, and all of the settling up rests on it."], figure: "cents" },
+        { title: "Fewer transfers", text: ["First it works out who is up and who is down overall. Then it looks for pairs that cancel out exactly. For the rest, the biggest debtor pays the biggest creditor.", "Five people need four transfers at most. Sometimes you pay someone you never shared a bill with, so you can open an explanation of why."], figure: "net" },
+        { title: "Somebody never signs up", text: ["Add them by name as a guest and log expenses for them. If they sign in later, they take over their history.", "Turning a guest into a real account happens in one go across all expenses and payments. It either works completely or not at all."], figure: "guest" },
       ],
     },
   },
@@ -124,11 +124,11 @@ export const CASES: Case[] = nbsp<Case[]>([
       demo: "Služby i ceny jsou vymyšlené. Vypínejte a zapínejte.",
       facts: [["Co jsem dělal", "Návrh, web i backend"], ["Kdy", "Od června 2026"], ["Postaveno na", "Next.js, Convex, next-intl"], ["Stav", "Běží česky i anglicky"]],
       chapters: [
-        { title: "Minuta na založení", text: ["Předplatné si člověk založí za minutu a pak na něj zapomene. Outlay je ukáže všechna pohromadě, spočítá měsíc a u každého odpočítává dny do další platby."], images: [img("outlay-karta", 720, 1214, "Přehled předplatných v aplikaci Outlay")] },
+        { title: "Minuta na založení", text: ["Předplatné si člověk založí za minutu a pak na něj zapomene. Outlay je ukáže všechna pohromadě, spočítá měsíc a u každého odpočítává dny do další platby."], figure: "minute" },
         { title: "Týden, měsíc, rok", text: ["Každá služba účtuje jinak a některé v eurech nebo dolarech. Aby šly sečíst, převádí se všechno na měsíc a na jednu měnu."], figure: "cycles" },
-        { title: "Jeden e-mail, ne tři", text: ["Připomínky posílá naplánovaná úloha. U každého předplatného si pamatuje, ke kterému datu už psala, takže když se spustí znovu, nic nepošle podruhé."] },
-        { title: "Tiché zdražení", text: ["Když u služby změníte cenu, Outlay si nechá i tu starou a ukáže rozdíl. O stovku dražší hudba se tak neztratí v součtu."] },
-        { title: "Schválně jinak než Journeo", text: ["V Journeu jsem si server psal sám. Tady jsem chtěl zkusit opak, proto Convex: data se v prohlížeči obnovují sama a schéma, funkce i přihlášení jsou v jednom projektu.", "Nemusel jsem psát API ani hlídat, kdy se mají data načíst znovu. Cenou je, že aplikace stojí na jedné cizí službě."] },
+        { title: "Jeden e-mail, ne tři", text: ["Sami si zvolíte, kolik dní předem chcete o platbě vědět. Když jich na jeden den vychází víc, přijdou v jednom e-mailu.", "Outlay si u každého předplatného pamatuje, ke kterému datu už psal, takže stejnou platbu nepřipomíná každý den znovu."], figure: "mail" },
+        { title: "Tiché zdražení", text: ["Když u služby změníte cenu, Outlay si nechá i tu starou a ukáže rozdíl. O stovku dražší hudba se tak neztratí v součtu."], figure: "hike" },
+        { title: "Schválně jinak než Journeo", text: ["V Journeu jsem si server psal sám. Tady jsem chtěl zkusit opak, proto Convex: data se v prohlížeči obnovují sama a schéma, funkce i přihlášení jsou v jednom projektu.", "Nemusel jsem psát API ani hlídat, kdy se mají data načíst znovu. Cenou je, že aplikace stojí na jedné cizí službě."], figure: "sync" },
       ],
     },
     en: {
@@ -136,11 +136,11 @@ export const CASES: Case[] = nbsp<Case[]>([
       demo: "Services and prices are made up. Switch them on and off.",
       facts: [["What I did", "Design, web and backend"], ["When", "Since June 2026"], ["Built with", "Next.js, Convex, next-intl"], ["Status", "Live in Czech and English"]],
       chapters: [
-        { title: "A minute to sign up", text: ["You start a subscription in a minute and then forget about it. Outlay shows all of them together, adds up the month and counts the days to each next payment."], images: [img("outlay-karta", 720, 1214, "Subscription overview in Outlay")] },
+        { title: "A minute to sign up", text: ["You start a subscription in a minute and then forget about it. Outlay shows all of them together, adds up the month and counts the days to each next payment."], figure: "minute" },
         { title: "Week, month, year", text: ["Every service bills differently, some in euros or dollars. To add them up, everything is converted to a month and to one currency."], figure: "cycles" },
-        { title: "One e-mail, not three", text: ["A scheduled job sends the reminders. For each subscription it remembers which date it already wrote about, so running it again sends nothing twice."] },
-        { title: "Quiet price rises", text: ["When you change a price, Outlay keeps the old one and shows the difference. Music that got a hundred crowns dearer doesn't vanish in the total."] },
-        { title: "The opposite of Journeo on purpose", text: ["For Journeo I wrote the server myself. Here I wanted to try the opposite, hence Convex: data refreshes in the browser by itself, and the schema, functions and sign-in sit in one project.", "I didn't have to write an API or track when to reload data. The price is that the app rests on one outside service."] },
+        { title: "One e-mail, not three", text: ["You choose how many days ahead you want to know about a payment. If several fall on one day, they arrive in one e-mail.", "For each subscription Outlay remembers which date it already wrote about, so it doesn't remind you of the same payment every day."], figure: "mail" },
+        { title: "Quiet price rises", text: ["When you change a price, Outlay keeps the old one and shows the difference. Music that got a hundred crowns dearer doesn't vanish in the total."], figure: "hike" },
+        { title: "The opposite of Journeo on purpose", text: ["For Journeo I wrote the server myself. Here I wanted to try the opposite, hence Convex: data refreshes in the browser by itself, and the schema, functions and sign-in sit in one project.", "I didn't have to write an API or track when to reload data. The price is that the app rests on one outside service."], figure: "sync" },
       ],
     },
   },

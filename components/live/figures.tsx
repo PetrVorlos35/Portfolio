@@ -4,6 +4,8 @@
 import { useState } from "react";
 import { Chair, Styles } from "./BookdFigures";
 import { Money, Notebook } from "./JourneoFigures";
+import { Hike, Mail, Minute, Sync } from "./OutlayFigures";
+import { Credit, Guest, Net, Slip } from "./SpliteeFigures";
 import { useLanguage } from "@/context/LanguageContext";
 
 /* ---------------- Journeo: two people save the same trip ---------------- */
@@ -226,4 +228,4 @@ function Cycles() {
   );
 }
 
-export const FIGURES = { conflict: Conflict, race: Race, contrast: Contrast, logo: Logo, cents: Cents, cycles: Cycles, notebook: Notebook, money: Money, chair: Chair, styles: Styles };
+export const FIGURES = { conflict: Conflict, race: Race, contrast: Contrast, logo: Logo, cents: Cents, cycles: Cycles, notebook: Notebook, money: Money, chair: Chair, styles: Styles, credit: Credit, slip: Slip, net: Net, guest: Guest, minute: Minute, mail: Mail, hike: Hike, sync: Sync };
