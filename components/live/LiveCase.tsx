@@ -64,7 +64,8 @@ export default function LiveCase({ slug }: { slug: string }) {
             {slug === "bookd" && <BookdDemo color={shop} onColor={setShop} />}
             {slug === "splitee" && <SplitDemo />}
             {slug === "outlay" && <SubsDemo />}
-            <p>{t.demo}</p>
+            <p className={t.demoSmall && "is-wide"}>{t.demo}</p>
+            {t.demoSmall && <p className="is-small">{t.demoSmall}</p>}
           </div>
         </header>
 

@@ -15,6 +15,8 @@ export type Chapter = {
 export type CaseText = {
   tagline: string;
   demo: string;
+  /** Phones show only part of some demos. */
+  demoSmall?: string;
   facts: [string, string][];
   chapters: Chapter[];
 };
@@ -60,6 +62,7 @@ export const CASES: Case[] = nbsp<Case[]>([
     cs: {
       tagline: "Rezervační systém pro barbery a další lidi, kteří prodávají svůj čas.",
       demo: "Zkrácená rezervace ve vymyšleném podniku. Objednejte se na prvním telefonu, na druhém to uvidí barber.",
+      demoSmall: "Zkrácená rezervace ve vymyšleném podniku. Zkuste se objednat.",
       facts: [["Co jsem dělal", "Návrh, kód, značku i provoz"], ["Kdy", "Od prosince 2026"], ["Postaveno na", "Next.js, TypeScript, Postgres, Drizzle"], ["Stav", "Běží, registrace na pozvání"]],
       chapters: [
         { title: "Telefon v jedné ruce", text: ["bookd píšu pro dva barbery z Ústí. Mezi klienty mají pár vteřin a jednu volnou ruku a podle toho vypadá kalendář.", "Nahoře je, kolik dnes vydělají a kde mají díru. Pod tím člověk, který právě sedí na křesle, a dvě velká tlačítka: Hotovo a Nepřišel."], figure: "chair" },
@@ -73,6 +76,7 @@ export const CASES: Case[] = nbsp<Case[]>([
     en: {
       tagline: "A booking system for barbers and other people who sell their time.",
       demo: "A shortened booking at a made-up shop. Book on the first phone, the barber sees it on the second.",
+      demoSmall: "A shortened booking at a made-up shop. Try booking a time.",
       facts: [["What I did", "Design, code, brand and hosting"], ["When", "Since December 2026"], ["Built with", "Next.js, TypeScript, Postgres, Drizzle"], ["Status", "Live, invite only"]],
       chapters: [
         { title: "A phone in one hand", text: ["I'm writing bookd for two barbers from Ústí. Between clients they have a few seconds and one free hand, and the calendar is shaped by that.", "At the top is what they'll earn today and where the gap is. Below it the person in the chair right now and two big buttons: Done and No-show."], figure: "chair" },

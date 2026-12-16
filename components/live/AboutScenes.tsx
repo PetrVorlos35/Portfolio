@@ -4,7 +4,7 @@
  * The large scenes behind the words in "About me", 1440 × 520 and anchored to the bottom.
  * Phones only see the middle (about 500 to 940), so everything that matters happens there.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useReducedMotion } from "framer-motion";
 import { HACEK_PATH, P_PATH } from "./Logo";
 
@@ -314,11 +314,15 @@ function Race({ f, labels }: Props) {
 
 const ALL: ((p: Props) => ReactNode)[] = [Bridge, Route, Train, Invoice, Grass, Ball, Race];
 
-export default function BigScene({ i, labels }: { i: number; labels: string[] }) {
+/** On phones the scroll steers: where the car, route, train, mower, ball and runner are at 0 and at 1. */
+const PATHS = [[470, 980], [490, 905], [-110, 770], [0, 0], [470, 1000], [600, 600], [0, 0]];
+const STAMPS: P[] = [{ x: 612, y: 440 }, { x: 738, y: 452 }, { x: 858, y: 436 }];
+
+export default function BigScene({ i, labels, drive }: { i: number; labels: string[]; drive?: RefObject<number[]> }) {
   const svg = useRef<SVGSVGElement>(null);
   const aim = useRef({ x: 720, y: 250, at: -1e9, kick: false, held: false });
   const calm = useReducedMotion();
-  const [marks, setMarks] = useState<P[]>(i === 3 ? [{ x: 812, y: 440 }] : []);
+  const [marks, setMarks] = useState<P[]>(i === 3 && !drive ? [{ x: 812, y: 440 }] : []);
   const [f, setF] = useState<Frame>({ x: 560, y: 250, dir: 1, t: 0, ball: FLOOR, ballX: 560, run: 0, p: 0, cut: Array(BLADES).fill(-99) });
 
   useEffect(() => {
@@ -326,6 +330,14 @@ export default function BigScene({ i, labels }: { i: number; labels: string[] })
     let before = performance.now();
     const start = before;
     const s = { x: 560, y: 250, dir: 1, t: 0, ball: FLOOR - 120, run: 0, v: 0, p: 0, ballX: 560, cut: Array<number>(BLADES).fill(-99) };
+    const steer = () => clamp(drive?.current[i] ?? 0);
+    const along = (k: number) => PATHS[i][0] + (PATHS[i][1] - PATHS[i][0]) * k;
+    if (drive) {
+      s.p = steer();
+      s.x = s.ballX = i === 3 ? STAMPS[0].x : along(s.p);
+    }
+    let stamps = 0;
+    let half = steer();
     let hold = 0;
     let shot: { x: number; y: number; t: number } | null = null;
     const step = (now: number) => {
@@ -344,19 +356,37 @@ export default function BigScene({ i, labels }: { i: number; labels: string[] })
         tx = 720 + Math.sin(s.t * 0.75 - 0.6) * reach;
         ty = 250 + Math.sin(s.t * 1.1) * 40;
       }
+      const k = steer();
+      if (drive) {
+        const n = Math.min(3, Math.floor(k * 3.6));
+        const next = STAMPS[Math.min(2, n)];
+        tx = i === 3 ? next.x : along(k);
+        ty = i === 3 ? next.y - 60 + 60 * Math.min(1, ((k * 3.6) % 1) * 1.6) : 250;
+        if (i === 3 && n !== stamps) {
+          stamps = n;
+          setMarks(STAMPS.slice(0, n));
+        }
+        // A shot on the way in and another one before the scene leaves.
+        if ([0.22, 0.62].some((x) => half < x && k >= x)) a.kick = true;
+        half = k;
+      }
       const was = s.x;
-      const ease = calm ? 1 : 1 - Math.exp(-dt * (i === 3 ? 14 : idle > 0 ? Math.min(4.5, 0.8 + idle / 700) : 4.5));
+      const ease = calm ? 1 : 1 - Math.exp(-dt * (drive ? 11 : i === 3 ? 14 : idle > 0 ? Math.min(4.5, 0.8 + idle / 700) : 4.5));
       s.x += (tx - s.x) * ease;
       s.y += (ty - s.y) * ease;
       const dx = s.x - was;
       if (Math.abs(dx) > 0.4) s.dir = Math.sign(dx);
       if (i === 6) {
-        const p = clamp((s.x - 720 + reach * 0.94) / (reach * 1.88));
+        const p = drive ? (Math.abs(k - s.p) < 0.002 ? k : s.p + (k - s.p) * ease) : clamp((s.x - 720 + reach * 0.94) / (reach * 1.88));
+        if (drive && Math.abs(p - s.p) > 0.001) s.dir = Math.sign(p - s.p);
         // Legs go with the road; he jogs on the spot when the race stands still.
         s.run += Math.abs(p - s.p) * RACE.length * 0.4 + (calm ? 0 : dt * 110);
         s.p = p;
       }
-      if (i === 4) {
+      if (i === 4 && drive) {
+        // Cut up to the mower, so scrolling back lets it grow again.
+        for (let n = 0; n < BLADES; n++) s.cut[n] = n * BLADE < s.x + 62 ? s.t : -99;
+      } else if (i === 4) {
         const from = Math.min(was, s.x) - 62;
         const to = Math.max(was, s.x) + 62;
         for (let n = Math.max(0, Math.ceil(from / BLADE)); n < BLADES && n * BLADE <= to; n++) s.cut[n] = s.t;
@@ -402,13 +432,13 @@ export default function BigScene({ i, labels }: { i: number; labels: string[] })
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [i, calm]);
+  }, [i, calm, drive]);
 
   // The whole panel steers, not only the drawing. Passing over it does nothing: press or drag to take over.
   // Only the stamp follows the cursor freely, because there it is the cursor.
   useEffect(() => {
     const panel = svg.current?.closest<HTMLElement>(".ab-panel");
-    if (!panel) return;
+    if (!panel || drive) return;
     const point = (e: PointerEvent): P | null => {
       const m = svg.current?.getScreenCTM();
       if (!m) return null;
@@ -442,7 +472,7 @@ export default function BigScene({ i, labels }: { i: number; labels: string[] })
       window.removeEventListener("pointercancel", up);
       panel.removeEventListener("pointerdown", down);
     };
-  }, [i]);
+  }, [i, drive]);
 
   const Scene = ALL[i];
   return (

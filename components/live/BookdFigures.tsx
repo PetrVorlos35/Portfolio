@@ -132,7 +132,7 @@ const SHOPS: Record<Lang, Shop[]> = {
 };
 const EDIT = {
   cs: {
-    shop: "Podnik", style: "Styl", color: "Barva", own: "Vlastní barva", font: "Písmo nadpisů", radius: "Rohy", order: "Pořadí sekcí", up: (x: string) => `Posunout výš: ${x}`,
+    shop: "Podnik", style: "Styl", color: "Barva", own: "Vlastní barva", font: "Písmo nadpisů", radius: "Rohy", order: "Pořadí sekcí", tabs: ["Podnik", "Styl", "Barva", "Písmo", "Rohy", "Pořadí"], up: (x: string) => `Posunout výš: ${x}`,
     styles: { mrizka: "Mřížka", barber: "Barber", luxus: "Luxus", remeslo: "Řemeslo", terminal: "Terminál", ciste: "Minimal", pastel: "Pastel", klasik: "Klasik", noc: "Noc", plakat: "Plakát" },
     radii: { ostre: "Ostré", jemne: "Jemné", oble: "Oblé", kulate: "Hodně oblé" },
     sections: { services: "Služby", reviews: "Recenze", hours: "Otevírací doba" },
@@ -140,7 +140,7 @@ const EDIT = {
     review: ["„Objednáno za minutu, hotovo načas.“", "Vymyšlená recenze"], hours: [["Po–Pá", "9:00–18:00"], ["So", "9:00–13:00"], ["Ne", "zavřeno"]],
   },
   en: {
-    shop: "Business", style: "Style", color: "Colour", own: "Custom colour", font: "Heading font", radius: "Corners", order: "Section order", up: (x: string) => `Move up: ${x}`,
+    shop: "Business", style: "Style", color: "Colour", own: "Custom colour", font: "Heading font", radius: "Corners", order: "Section order", tabs: ["Business", "Style", "Colour", "Font", "Corners", "Order"], up: (x: string) => `Move up: ${x}`,
     styles: { mrizka: "Grid", barber: "Barber", luxus: "Luxury", remeslo: "Craft", terminal: "Terminal", ciste: "Minimal", pastel: "Pastel", klasik: "Classic", noc: "Night", plakat: "Poster" },
     radii: { ostre: "Sharp", jemne: "Soft", oble: "Round", kulate: "Very round" },
     sections: { services: "Services", reviews: "Reviews", hours: "Opening hours" },
@@ -162,6 +162,8 @@ export function Styles() {
   const [radius, setRadius] = useState<RadiusKey>(STYLES.barber.radius);
   const [order, setOrder] = useState<Section[]>(["services", "reviews", "hours"]);
   const [chosen, setChosen] = useState<number | null>(null);
+  // Phones show one row of controls at a time.
+  const [tab, setTab] = useState(0);
   const page = useRef<HTMLDivElement>(null);
   const t = shopTheme(style, color, font, radius);
 
@@ -184,30 +186,33 @@ export function Styles() {
   return (
     <div className={`ed ${shopFonts}`}>
       <div className="ed-panel">
-        <div className="ed-row" role="group" aria-label={c.shop}>
+        <div className="ed-tabs">
+          {c.tabs.map((x, i) => <button key={x} aria-pressed={tab === i} onClick={() => setTab(i)}>{x}</button>)}
+        </div>
+        <div className="ed-row" data-open={tab === 0 || undefined} role="group" aria-label={c.shop}>
           <p>{c.shop}</p>
           <div className="ed-big">
             {SHOPS[language].map((x, i) => <button key={x.label} aria-pressed={biz === i} onClick={() => { setBiz(i); setChosen(null); dress(x.style, x.color); }}>{x.label}</button>)}
           </div>
         </div>
-        <div className="ed-row" role="group" aria-label={c.style}>
+        <div className="ed-row" data-open={tab === 1 || undefined} role="group" aria-label={c.style}>
           <p>{c.style}</p>
           <div>{(Object.keys(STYLES) as StyleKey[]).map((k) => <button key={k} aria-pressed={style === k} onClick={() => dress(k)}>{c.styles[k]}</button>)}</div>
         </div>
-        <div className="ed-row" role="group" aria-label={c.color}>
+        <div className="ed-row" data-open={tab === 2 || undefined} role="group" aria-label={c.color}>
           <p>{c.color}</p>
           <div className="ed-colors">
             {colors.map((x) => <button key={x} aria-label={x} aria-pressed={x === color} style={{ backgroundColor: x }} onClick={() => setColor(x)} />)}
             <label title={c.own}><input type="color" aria-label={c.own} value={color} onChange={(e) => setColor(e.target.value)} /><svg viewBox="0 0 24 24" aria-hidden><path d="M12 6v12M6 12h12" /></svg></label>
           </div>
         </div>
-        <div className="ed-row" role="group" aria-label={c.font}>
+        <div className="ed-row" data-open={tab === 3 || undefined} role="group" aria-label={c.font}>
           <p>{c.font}</p>
           <div className="ed-fonts">
             {(Object.keys(FONTS) as FontKey[]).map((k) => <button key={k} aria-label={FONTS[k].family.slice(11, -1).replace("-", " ")} aria-pressed={font === k} style={{ fontFamily: FONTS[k].family, fontWeight: FONTS[k].weight }} onClick={() => setFont(k)}>Ag</button>)}
           </div>
         </div>
-        <div className="ed-row" role="group" aria-label={c.radius}>
+        <div className="ed-row" data-open={tab === 4 || undefined} role="group" aria-label={c.radius}>
           <p>{c.radius}</p>
           <div>
             {(Object.keys(RADIUS) as RadiusKey[]).map((k) => (
@@ -215,7 +220,7 @@ export function Styles() {
             ))}
           </div>
         </div>
-        <div className="ed-row">
+        <div className="ed-row" data-open={tab === 5 || undefined}>
           <p>{c.order}</p>
           <ol>
             {order.map((id, i) => (

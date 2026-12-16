@@ -28,6 +28,7 @@ const COPY = nbsp({
       "Rezervace pro barbery. Zákazník si termín vybere sám a barber má celý den v telefonu.",
       "Objednejte se jako zákazník a na druhém telefonu uvidíte, co přijde barberovi. Barvou podniku se přebarví i tahle část stránky.",
     ],
+    bookdSmall: "Zkuste se objednat. Když podniku změníte barvu, přebarví se i tahle část stránky.",
     splitee: [
       "Kdo komu kolik dluží. Základ napsal kamarád, já obrazovky, vzhled podle poštovní složenky a vyrovnání na co nejméně převodů.",
       "Zapište, kdo co platil, a pak utrhněte ústřižek.",
@@ -57,6 +58,7 @@ const COPY = nbsp({
       "Bookings for barbers. Customers pick their own time and the barber has the whole day on a phone.",
       "Book as a customer and see on the second phone what the barber gets. The shop colour repaints this part of the page too.",
     ],
+    bookdSmall: "Try booking a time. Change the shop colour and this part of the page changes with it.",
     splitee: [
       "Who owes whom. A friend wrote the groundwork; I did the screens, the postal-order look and settling up in as few transfers as possible.",
       "Log who paid for what, then tear off a slip.",
@@ -75,14 +77,16 @@ const COPY = nbsp({
   },
 });
 
-function Project({ slug, text, children, flip, style }: { slug: string; text: string[]; children: ReactNode; flip?: boolean; style?: CSSProperties }) {
+/** `small` replaces the last paragraph on phones, where the demo shows less. */
+function Project({ slug, text, small, children, flip, style }: { slug: string; text: string[]; small?: string; children: ReactNode; flip?: boolean; style?: CSSProperties }) {
   const c = COPY[useLanguage().language];
   const p = caseBy(slug)!;
   return (
     <section id={slug} className={`lv-app lv-app--${slug} ${flip ? "is-flip" : ""}`} style={style}>
       <div className="lv-app__text">
         <h2>{p.title}</h2>
-        {text.map((x) => <p key={x}>{x}</p>)}
+        {text.map((x, i) => <p key={x} className={small && i === text.length - 1 ? "is-wide" : undefined}>{x}</p>)}
+        {small && <p className="is-small">{small}</p>}
         <div className="lv-row">
           <Btn href={`/projects/${slug}`} solid>{c.story}</Btn>
           <Btn href={p.live}>{c.open}</Btn>
@@ -115,7 +119,7 @@ export default function LiveHome() {
           <IgStrip />
         </section>
 
-        <Project slug="bookd" text={c.bookd} flip style={{ "--shop": shop } as CSSProperties}>
+        <Project slug="bookd" text={c.bookd} small={c.bookdSmall} flip style={{ "--shop": shop } as CSSProperties}>
           <BookdDemo color={shop} onColor={setShop} />
         </Project>
         <Project slug="splitee" text={c.splitee}><SplitDemo /></Project>

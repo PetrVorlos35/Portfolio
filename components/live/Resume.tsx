@@ -205,7 +205,7 @@ export default function Resume() {
               ))}
             </fieldset>
             <a className="lv-btn lv-btn--solid" href={`/cv/petr-vorlicek-${language}-${focus}.pdf`} download={`Petr-Vorlicek-CV-${language.toUpperCase()}.pdf`}>{c.pdf}</a>
-            <div className="cv-hint" aria-live="polite">
+            <div className="cv-hint" data-skill={skill !== null || undefined} aria-live="polite">
               {skill === null ? <p>{c.hint}</p> : (
                 <p>
                   <strong>{name(skill)}</strong>
