@@ -493,7 +493,9 @@ button.sp-btn:hover { background: #6b1d50; }
 .ab-foot a { flex: none; }
 .lv-about a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 /* The open word: the panel is clipped to the outline of the word and grows from it. */
-.ab-panel { position: absolute; inset: 0; background: var(--c); overflow: hidden; touch-action: pan-y; }
+.ab-panel { position: absolute; inset: 0; background: var(--c); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.ab-panel:active { cursor: grabbing; }
+.ab-panel:has(.as-tool) { cursor: pointer; }
 .as { position: absolute; left: 0; bottom: 0; width: 100%; height: 71%; user-select: none; overflow: visible; }
 .as text { font-size: 25px; font-weight: 700; }
 .as .as-title { font-size: 44px; font-weight: 800; font-stretch: 112%; letter-spacing: -0.03em; }

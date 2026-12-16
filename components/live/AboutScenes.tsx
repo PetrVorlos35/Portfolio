@@ -26,7 +26,7 @@ const RACE = { minutes: 98, km: 21.1, length: 3400 };
 const line = (...p: P[]) => `M${p.map((q) => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join("L")}`;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
-/** Ústí: the Mariánský bridge over the Elbe, Střekov castle on its rock. The car follows the cursor. */
+/** Ústí: the Mariánský bridge over the Elbe, Střekov castle on its rock. The car goes where you click. */
 function Bridge({ f }: Props) {
   const top = { x: 596, y: 22 };
   const foot = { x: 690, y: 430 };
@@ -165,7 +165,7 @@ function Invoice({ f, marks, labels }: Props) {
   );
 }
 
-/** The mower follows the cursor. What it passes is short and slowly grows back. */
+/** Drag the mower. What it passes is short and slowly grows back. */
 function Grass({ f }: Props) {
   let d = "";
   for (let n = 0; n < BLADES; n++) {
@@ -203,7 +203,7 @@ function joint(a: P, b: P, len: number, dir: number): P {
   const h = Math.sqrt(Math.max(0, len * len - (d / 2) ** 2));
   return { x: (a.x + b.x) / 2 + ((b.y - a.y) / d) * h * dir, y: (a.y + b.y) / 2 - ((b.x - a.x) / d) * h * dir };
 }
-/** The ball bounces after the cursor, a click sends it into the hoop. */
+/** A click sends the ball into the hoop. */
 function Ball({ f, marks, labels }: Props) {
   const high = FLOOR - f.ball;
   const inside = Math.abs(f.ballX - RIM.x) < 8 && f.ball - 42 > RIM.y && f.ball - 42 < RIM.y + 90;
@@ -266,7 +266,7 @@ function Runner({ run }: { run: number }) {
     </g>
   );
 }
-/** The half marathon from start to finish. The cursor is the position on the course. */
+/** The half marathon from start to finish. Dragging sets the position on the course. */
 function Race({ f, labels }: Props) {
   const me = 650 + f.p * 110;
   const at = (km: number) => me + (km / RACE.km - f.p) * RACE.length;
@@ -316,7 +316,7 @@ const ALL: ((p: Props) => ReactNode)[] = [Bridge, Route, Train, Invoice, Grass, 
 
 export default function BigScene({ i, labels }: { i: number; labels: string[] }) {
   const svg = useRef<SVGSVGElement>(null);
-  const aim = useRef({ x: 720, y: 250, at: -1e9, kick: false });
+  const aim = useRef({ x: 720, y: 250, at: -1e9, kick: false, held: false });
   const calm = useReducedMotion();
   const [marks, setMarks] = useState<P[]>(i === 3 ? [{ x: 812, y: 440 }] : []);
   const [f, setF] = useState<Frame>({ x: 560, y: 250, dir: 1, t: 0, ball: FLOOR, ballX: 560, run: 0, p: 0, cut: Array(BLADES).fill(-99) });
@@ -339,12 +339,13 @@ export default function BigScene({ i, labels }: { i: number; labels: string[] })
       // Nobody steering: wander across the part that is visible.
       let tx = a.x;
       let ty = a.y;
-      if (now - a.at > 2200 && !calm) {
+      const idle = a.held ? -1 : now - a.at - 2200;
+      if (idle > 0 && !calm) {
         tx = 720 + Math.sin(s.t * 0.75 - 0.6) * reach;
         ty = 250 + Math.sin(s.t * 1.1) * 40;
       }
       const was = s.x;
-      const ease = calm ? 1 : 1 - Math.exp(-dt * (i === 3 ? 14 : 4.5));
+      const ease = calm ? 1 : 1 - Math.exp(-dt * (i === 3 ? 14 : idle > 0 ? Math.min(4.5, 0.8 + idle / 700) : 4.5));
       s.x += (tx - s.x) * ease;
       s.y += (ty - s.y) * ease;
       const dx = s.x - was;
@@ -384,7 +385,7 @@ export default function BigScene({ i, labels }: { i: number; labels: string[] })
             setMarks((m) => [...m, RIM]);
           }
         } else {
-          // Straight down through the net first, then after the cursor again.
+          // Straight down through the net first, then back to bouncing.
           hold -= dt;
           if (hold <= 0) s.ballX += (s.x - s.ballX) * (1 - Math.exp(-dt * 7));
           s.v += 1900 * dt;
@@ -403,7 +404,8 @@ export default function BigScene({ i, labels }: { i: number; labels: string[] })
     return () => cancelAnimationFrame(raf);
   }, [i, calm]);
 
-  // The whole panel steers, not only the drawing.
+  // The whole panel steers, not only the drawing. Passing over it does nothing: press or drag to take over.
+  // Only the stamp follows the cursor freely, because there it is the cursor.
   useEffect(() => {
     const panel = svg.current?.closest<HTMLElement>(".ab-panel");
     if (!panel) return;
@@ -413,20 +415,31 @@ export default function BigScene({ i, labels }: { i: number; labels: string[] })
       return { x: Math.min(1400, Math.max(40, (e.clientX - m.e) / m.a)), y: Math.min(470, Math.max(30, (e.clientY - m.f) / m.d)) };
     };
     const move = (e: PointerEvent) => {
+      if (i !== 3 && !aim.current.held) return;
       const p = point(e);
       if (p) Object.assign(aim.current, p, { at: performance.now() });
     };
     const down = (e: PointerEvent) => {
       if ((e.target as Element).closest("button, a")) return;
+      aim.current.held = true;
       move(e);
       aim.current.kick = true;
       const p = point(e);
       if (p && i === 3) setMarks((m) => [...m.slice(-23), p]);
     };
+    const up = () => {
+      if (!aim.current.held) return;
+      aim.current.held = false;
+      aim.current.at = performance.now();
+    };
     panel.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
     panel.addEventListener("pointerdown", down);
     return () => {
       panel.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
       panel.removeEventListener("pointerdown", down);
     };
   }, [i]);
