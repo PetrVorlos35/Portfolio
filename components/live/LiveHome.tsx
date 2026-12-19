@@ -8,6 +8,7 @@ import { nbsp } from "@/lib/nbsp";
 import { caseBy } from "@/content/cases";
 import IgStrip from "./IgStrip";
 import JourneoDemo from "./JourneoDemo";
+import BrandBand from "./brand/BrandBand";
 import BookdDemo, { SHOP_COLORS } from "./BookdDemo";
 import SplitDemo from "./SplitDemo";
 import SubsDemo from "./SubsDemo";
@@ -122,6 +123,7 @@ export default function LiveHome() {
         <Project slug="bookd" text={c.bookd} small={c.bookdSmall} flip style={{ "--shop": shop } as CSSProperties}>
           <BookdDemo color={shop} onColor={setShop} />
         </Project>
+        <BrandBand where="home" />
         <Project slug="splitee" text={c.splitee}><SplitDemo /></Project>
         <Project slug="outlay" text={c.outlay} flip><SubsDemo /></Project>
 

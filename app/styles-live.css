@@ -1406,3 +1406,25 @@ button.sp-btn:hover { background: #6b1d50; }
   .cv-skills { gap: 6px; }
   .cv-skills button { padding-inline: 11px; font-size: 15px; }
 }
+
+/* ---- Way into the bookd brand breakdown (components/live/brand/BrandBand.tsx) ---- */
+.lv-brand { background: #141416; color: #fff; }
+.lv-brand__inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 110px); align-items: center; padding: clamp(64px, 8vw, 130px) var(--pad); }
+.lv-brand__mark { width: 100%; height: auto; overflow: visible; }
+.lv-brand__fill { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+/* only the logo itself or the button fill the empty o, not the whole band */
+.lv-brand__inner:is(:has(.lv-brand__mark:hover), :has(.lv-brand__cta:is(:hover, :focus-visible))) .lv-brand__fill { transform: scale(1); }
+/* the empty o's ring (third circle of the mark) fades under the new disc, so both filled o's end the same size, R 29 */
+.lv-brand__mark > circle:nth-of-type(3) { transition: stroke-opacity 0.3s ease; }
+.lv-brand__inner:is(:has(.lv-brand__mark:hover), :has(.lv-brand__cta:is(:hover, :focus-visible))) .lv-brand__mark > circle:nth-of-type(3) { stroke-opacity: 0; transition-delay: 0.3s; }
+.lv-brand__text { display: grid; gap: 18px; justify-items: start; }
+.lv-brand h2 { font-size: clamp(36px, 4.2vw, 64px); }
+.lv-brand p { font-size: 19px; line-height: 1.5; color: rgba(255, 255, 255, 0.84); max-width: 40ch; }
+.lv-brand ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.lv-brand li { padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.3); }
+.lv-brand__cta { gap: 10px; margin-top: 6px; background: #3d4fe0; border-color: #3d4fe0; color: #fff; }
+.lv-brand__cta svg { width: 18px; height: 18px; transition: transform 0.25s; }
+.lv-brand .lv-brand__cta:is(:hover, :focus-visible) { background: #fff; border-color: #fff; color: #141416; }
+.lv-brand__cta:is(:hover, :focus-visible) svg { transform: translateX(4px); }
+@media (max-width: 900px) { .lv-brand__inner { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .lv-brand__fill, .lv-brand__cta svg { transition: none; } }

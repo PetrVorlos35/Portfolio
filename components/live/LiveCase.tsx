@@ -8,6 +8,7 @@ import { CASES, caseBy } from "@/content/cases";
 import { FIGURES } from "./figures";
 import { Btn, LiveContact, LiveNav } from "./Shell";
 import JourneoDemo from "./JourneoDemo";
+import BrandBand from "./brand/BrandBand";
 import BookdDemo, { SHOP_COLORS } from "./BookdDemo";
 import SplitDemo from "./SplitDemo";
 import SubsDemo from "./SubsDemo";
@@ -21,7 +22,8 @@ const COPY = {
 function linked(text: string, link?: { word: string; href: string }) {
   const at = link ? text.indexOf(link.word) : -1;
   if (!link || at < 0) return text;
-  return <>{text.slice(0, at)}<a href={link.href} target="_blank" rel="noopener">{link.word}</a>{text.slice(at + link.word.length)}</>;
+  const inner = link.href.startsWith("/");
+  return <>{text.slice(0, at)}{inner ? <Link href={link.href}>{link.word}</Link> : <a href={link.href} target="_blank" rel="noopener">{link.word}</a>}{text.slice(at + link.word.length)}</>;
 }
 
 export default function LiveCase({ slug }: { slug: string }) {
@@ -89,6 +91,7 @@ export default function LiveCase({ slug }: { slug: string }) {
             );
           })}
         </article>
+        {slug === "bookd" && <BrandBand where="case" />}
 
         <Link href={`/projects/${next.slug}`} className={`lc-next lc--${next.slug}`}>
           <span>{c.next}</span>
