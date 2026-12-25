@@ -17,6 +17,7 @@ ${CASES.map((c) => `- [${c.title}](${SITE}/projects/${c.slug}): ${c.en.tagline} 
 
 ## More
 
+- [bookd brand breakdown](${SITE}/projects/bookd/brand): how the name, logo and identity of the booking system came about
 - [CV](${SITE}/cv): projects, skills, education, PDF in Czech and English
 - [GitHub](https://github.com/PetrVorlos35)
 - [LinkedIn](https://www.linkedin.com/in/petr-vorlicek)

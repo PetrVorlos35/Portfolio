@@ -70,7 +70,8 @@ export function Dot({ booked, className }: { booked: boolean; className?: string
 
 /* ---------------- construction sheet ---------------- */
 
-export function Construction({ labels }: { labels: { title: string; stroke: string; bowl: string; disc: string; x: string; cap: string; base: string; gaps: string } }) {
+/** `compact` is the phone version: tighter frame, larger type, plain numbers on the guides. */
+export function Construction({ labels, compact }: { compact?: boolean; labels: { title: string; stroke: string; bowl: string; disc: string; x: string; cap: string; base: string; gaps: string } }) {
   const m = finalMark();
   const W = m.width;
   const dim = "var(--b-acc)";
@@ -83,15 +84,15 @@ export function Construction({ labels }: { labels: { title: string; stroke: stri
     [bowls[3].cx - 30 - 8, bowls[3].cx - 30, "8"],
   ];
   return (
-    <svg className="bb-cons" viewBox={`-70 -46 ${W + 150} 230`} role="img" aria-label={labels.title}>
+    <svg className={`bb-cons ${compact ? "bb-cons--compact" : ""}`} viewBox={compact ? `-12 -48 ${W + 60} 200` : `-70 -46 ${W + 204} 210`} role="img" aria-label={labels.title}>
       {/* guide lines */}
       <g stroke="#141416" strokeOpacity="0.18" strokeWidth="1">
-        {[0, 40, 100].map((y) => <line key={y} x1={-60} x2={W + 70} y1={y} y2={y} />)}
+        {[0, 40, 100].map((y) => <line key={y} x1={compact ? -12 : -60} x2={W + (compact ? 10 : 70)} y1={y} y2={y} />)}
       </g>
       <g className="bb-cons__t" fill="#141416" fillOpacity="0.62">
-        <text x={W + 74} y={4}>{labels.cap}</text>
-        <text x={W + 74} y={44}>{labels.x}</text>
-        <text x={W + 74} y={104}>{labels.base}</text>
+        <text x={W + (compact ? 14 : 74)} y={4}>{labels.cap}</text>
+        <text x={W + (compact ? 14 : 74)} y={compact ? 46 : 44}>{compact ? "60" : labels.x}</text>
+        <text x={W + (compact ? 14 : 74)} y={104}>{compact ? "0" : labels.base}</text>
       </g>
       <Parts parts={m.parts} ink="#141416" accent="var(--b-acc)" draw />
       {/* stroke weight on the b stem */}
@@ -108,7 +109,7 @@ export function Construction({ labels }: { labels: { title: string; stroke: stri
         <text x={bowls[3].cx + 36} y={30}>{labels.bowl}</text>
         <text x={bowls[1].cx - 22} y={-12}>{labels.disc}</text>
         {gapsAt.map(([a, b, n], i) => <text key={i} x={(a + b) / 2} y={142} textAnchor="middle">{n}</text>)}
-        <text x={-60} y={142}>{labels.gaps}</text>
+        <text x={compact ? -12 : -60} y={142}>{labels.gaps}</text>
       </g>
       <path className="bb-dims" d={`M${bowls[1].cx} -6V36`} style={{ stroke: dim }} strokeWidth="1.5" strokeDasharray="3 4" />
     </svg>

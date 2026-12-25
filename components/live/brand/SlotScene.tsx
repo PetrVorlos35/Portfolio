@@ -6,10 +6,11 @@
  *  - "finale": every slot fills, column by column, and stays clickable.
  * Everything is built from the real logo geometry (geometry.ts), in logo units scaled by 0.01.
  */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { BOOKD, finalMark, type Part } from "./geometry";
+import { MarkSvg } from "./drawings";
 
 type Mode = "hero" | "finale";
 type Role = "bowlB" | "oBooked" | "oFree" | "bowlD" | null;
@@ -34,13 +35,22 @@ function rng(seed: number) {
 
 export default function SlotScene({ mode, label, replayKey = 0 }: { mode: Mode; label: string; replayKey?: number }) {
   const host = useRef<HTMLDivElement>(null);
+  const [flat, setFlat] = useState(false);
 
   useEffect(() => {
     const el = host.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    // Without WebGL the constructor throws; show the drawn logo instead of taking the page down.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    } catch {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- WebGL support is only known once we try
+      setFlat(true);
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
@@ -310,5 +320,5 @@ export default function SlotScene({ mode, label, replayKey = 0 }: { mode: Mode; 
     };
   }, [mode, replayKey]);
 
-  return <div ref={host} className={`bb-scene bb-scene--${mode}`} role="img" aria-label={label} />;
+  return <div ref={host} className={`bb-scene bb-scene--${mode}`} role="img" aria-label={flat ? "bookd" : label}>{flat && <MarkSvg className="bb-flat" ink="#fff" />}</div>;
 }

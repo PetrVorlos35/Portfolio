@@ -520,7 +520,12 @@ button.sp-btn:hover { background: #6b1d50; }
 .fg-conflict, .fg-race { grid-template-columns: 1fr 1fr; }
 .fg-card { display: grid; gap: 14px; align-content: start; padding: 24px; border-radius: 20px; background: #fff; transition: background-color 0.3s; }
 .fg-card > p { min-height: 3em; }
-.fg-card .is-bad { color: #a3200d; font-weight: 600; }
+.fg-conflict textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #aab2cc; background: #fff; font: inherit; font-size: 18px; line-height: 1.5; resize: none; }
+.fg-conflict .fg-card > p { min-height: 1.5em; }
+.fg-conflict .is-off { background: #e3e6ef; }
+.fg-conflict .fg-server p { white-space: pre-line; }
+.fg-wide { grid-column: 1 / -1; }
+.fg-wide > p { min-height: 0; }
 .fg-race .is-win { background: #ccf3da; }
 .fg-race .is-lost { background: #ffdccb; }
 .fg-server { grid-column: 1 / -1; padding: 22px 24px; border-radius: 20px; background: var(--ink); color: #fff; display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; }

@@ -1,51 +1,96 @@
 "use client";
 
 /** Small working models used inside the case studies. Each one shows a single decision. */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Chair, Styles } from "./BookdFigures";
 import { Money, Notebook } from "./JourneoFigures";
+import { keepCaret, mergeText } from "./journeoMerge";
 import { Hike, Mail, Minute, Sync } from "./OutlayFigures";
 import { Credit, Guest, Net, Slip } from "./SpliteeFigures";
 import { useLanguage } from "@/context/LanguageContext";
 
-/* ---------------- Journeo: two people save the same trip ---------------- */
+/* ---------------- Journeo: two people write into the same day ---------------- */
 const CONFLICT = {
   cs: {
-    who: ["Jana", "Tomáš"], start: "18:00 večeře", save: "Uložit", server: "Na serveru", v: "verze",
-    ok: "Uloženo.", bad: "Výlet mezitím upravil někdo jiný. Načetli jsme jeho verzi, svou úpravu prosím zopakujte.",
-    help: "Přepište večeři u obou a uložte nejdřív jednoho, pak druhého.", field: "Program dne",
+    who: ["Jana", "Tomáš"], start: "10:00 pláž\n13:00 oběd\n18:00 večeře", server: "Na serveru", v: "verze", field: "Program dne",
+    off: "Vypnout signál", on: "Zapnout signál",
+    msg: {
+      idle: () => "Oba mají stejný plán.", typing: () => "Píše se…", saved: () => "Uloženo.",
+      got: (i: number) => `Naskočilo od ${["Tomáše", "Jany"][i]}.`,
+      merged: (i: number) => `Spojeno s tím, co mezitím ${["napsal Tomáš", "napsala Jana"][i]}.`,
+      off: () => "Bez signálu. Změny počkají v telefonu.",
+    },
+    help: "Pište jednomu a sledujte druhého. Pak jednomu vypněte signál, změňte něco u obou a signál zase zapněte.",
   },
   en: {
-    who: ["Jana", "Tomáš"], start: "18:00 dinner", save: "Save", server: "On the server", v: "version",
-    ok: "Saved.", bad: "Someone else edited this trip in the meantime. We loaded their version, please make your change again.",
-    help: "Change the dinner for both, then save one and after that the other.", field: "Day plan",
+    who: ["Jana", "Tomáš"], start: "10:00 beach\n13:00 lunch\n18:00 dinner", server: "On the server", v: "version", field: "Day plan",
+    off: "Turn signal off", on: "Turn signal on",
+    msg: {
+      idle: () => "Both have the same plan.", typing: () => "Typing…", saved: () => "Saved.",
+      got: (i: number) => `Just arrived from ${["Tomáš", "Jana"][i]}.`,
+      merged: (i: number) => `Merged with what ${["Tomáš", "Jana"][i]} wrote meanwhile.`,
+      off: () => "No signal. Changes wait on the phone.",
+    },
+    help: "Type for one and watch the other. Then turn off one signal, change something for both and turn it back on.",
   },
 };
+type Msg = keyof (typeof CONFLICT)["cs"]["msg"];
+type Editor = { text: string; base: string; online: boolean; msg: Msg };
+type Trip = { v: number; text: string; ed: Editor[] };
+const PAUSE = 800; // Journeo saves after the same pause in typing
+
+/** One editor syncs: merge with the server, save, and hand the result to the other one if online. */
+function sync(s: Trip, i: number): Trip {
+  const me = s.ed[i];
+  if (!me.online) return s;
+  const text = mergeText(me.base, me.text, s.text);
+  const [wrote, missed] = [me.text !== me.base, me.base !== s.text];
+  return {
+    v: text === s.text ? s.v : s.v + 1,
+    text,
+    ed: s.ed.map((e, k) => {
+      if (k === i) return { ...e, text, base: text, msg: wrote && missed ? "merged" : missed ? "got" : "saved" };
+      if (!e.online || e.base === text) return e;
+      return { ...e, text: mergeText(e.base, e.text, text), base: text, msg: "got" };
+    }),
+  };
+}
 function Conflict() {
   const { language } = useLanguage();
+  return <ConflictInner key={language} language={language} />;
+}
+function ConflictInner({ language }: { language: "cs" | "en" }) {
   const c = CONFLICT[language];
-  const [server, setServer] = useState({ v: 7, text: c.start });
-  const [ed, setEd] = useState([{ v: 7, text: c.start, msg: "" }, { v: 7, text: c.start, msg: "" }]);
-  const patch = (i: number, p: Partial<(typeof ed)[number]>) => setEd((l) => l.map((x, k) => (k === i ? { ...x, ...p } : x)));
-  const save = (i: number) => {
-    if (ed[i].v !== server.v) return patch(i, { ...server, msg: "bad" });
-    const next = { v: server.v + 1, text: ed[i].text };
-    setServer(next);
-    patch(i, { ...next, msg: "ok" });
+  const [trip, setTrip] = useState<Trip>(() => ({ v: 7, text: c.start, ed: [0, 1].map(() => ({ text: c.start, base: c.start, online: true, msg: "idle" as Msg })) }));
+  const timers = useRef<number[]>([]);
+  useEffect(() => {
+    const t = timers.current;
+    return () => t.forEach((x) => window.clearTimeout(x));
+  }, []);
+  const patch = (i: number, p: Partial<Editor>) => setTrip((s) => ({ ...s, ed: s.ed.map((e, k) => (k === i ? { ...e, ...p } : e)) }));
+  const type = (i: number, text: string) => {
+    patch(i, { text, msg: trip.ed[i].online ? "typing" : "off" });
+    window.clearTimeout(timers.current[i]);
+    timers.current[i] = window.setTimeout(() => keepCaret(() => setTrip((s) => sync(s, i))), PAUSE);
+  };
+  const signal = (i: number) => {
+    if (trip.ed[i].online) return patch(i, { online: false, msg: "off" });
+    window.clearTimeout(timers.current[i]);
+    setTrip((s) => sync({ ...s, ed: s.ed.map((e, k) => (k === i ? { ...e, online: true } : e)) }, i));
   };
   return (
     <div className="fg fg-conflict">
-      {ed.map((e, i) => (
-        <form key={i} className="fg-card" onSubmit={(x) => { x.preventDefault(); save(i); }}>
-          <h3>{c.who[i]} <small>{c.v} {e.v}</small></h3>
-          <input value={e.text} maxLength={30} aria-label={`${c.field}, ${c.who[i]}`} onChange={(x) => patch(i, { text: x.target.value, msg: "" })} />
-          <button className="lv-btn lv-btn--solid">{c.save}</button>
-          <p aria-live="polite" className={e.msg === "bad" ? "is-bad" : ""}>{e.msg === "bad" ? c.bad : e.msg === "ok" ? c.ok : ""}</p>
-        </form>
+      {trip.ed.map((e, i) => (
+        <div key={i} className={`fg-card ${e.online ? "" : "is-off"}`}>
+          <h3>{c.who[i]}</h3>
+          <textarea value={e.text} rows={5} maxLength={240} spellCheck={false} aria-label={`${c.field}, ${c.who[i]}`} onChange={(x) => type(i, x.target.value)} />
+          <p aria-live="polite">{c.msg[e.msg](i)}</p>
+          <button className="lv-btn lv-btn--solid" aria-label={`${e.online ? c.off : c.on}, ${c.who[i]}`} onClick={() => signal(i)}>{e.online ? c.off : c.on}</button>
+        </div>
       ))}
       <div className="fg-server">
-        <h3>{c.server} <small>{c.v} {server.v}</small></h3>
-        <p>{server.text}</p>
+        <h3>{c.server} <small>{c.v} {trip.v}</small></h3>
+        <p>{trip.text}</p>
       </div>
       <p className="fg-help">{c.help}</p>
     </div>
@@ -54,8 +99,8 @@ function Conflict() {
 
 /* ---------------- bookd: two taps on one slot ---------------- */
 const RACE = {
-  cs: { go: "Kliknout oběma naráz", again: "Zkusit znovu", who: ["Ondra", "Filip"], want: "Chce úterý 14:00", yes: "Má termín v 14:00.", no: "Čas mezitím někdo obsadil. Volno je ve 14:45.", db: "Databáze", first: (n: string) => `${n} byl o pár milisekund rychlejší. Druhý zápis databáze odmítla.`, idle: "Čeká na zápis." },
-  en: { go: "Tap for both at once", again: "Try again", who: ["Ondra", "Filip"], want: "Wants Tuesday 14:00", yes: "Booked for 14:00.", no: "Someone took that time meanwhile. 14:45 is free.", db: "Database", first: (n: string) => `${n} was a few milliseconds faster. The database refused the second insert.`, idle: "Waiting for a write." },
+  cs: { go: "Kliknout oběma naráz", again: "Zkusit znovu", who: ["Ondra", "Filip"], want: "Chce úterý 14:00", yes: "Má termín v 14:00.", no: "Čas mezitím někdo obsadil. Vybírá si jiný.", db: "Databáze", first: (n: string) => `${n} byl o pár milisekund rychlejší. Druhý zápis databáze odmítla.`, idle: "Čeká na zápis.", barber: "Barber u telefonu", offer: "Zrovna někomu nabízí úterý 14:00.", gone: (n: string) => `V kalendáři mu naskočil ${n} a 14:00 z nabídky zmizelo.` },
+  en: { go: "Tap for both at once", again: "Try again", who: ["Ondra", "Filip"], want: "Wants Tuesday 14:00", yes: "Booked for 14:00.", no: "Someone took that time meanwhile. He is picking another.", db: "Database", first: (n: string) => `${n} was a few milliseconds faster. The database refused the second insert.`, idle: "Waiting for a write.", barber: "The barber on the phone", offer: "Just offering someone Tuesday 14:00.", gone: (n: string) => `${n} appeared in his calendar and 14:00 left the list.` },
 };
 function Race() {
   const { language } = useLanguage();
@@ -72,6 +117,10 @@ function Race() {
       <div className="fg-server">
         <h3>{c.db}</h3>
         <p aria-live="polite">{win === null ? c.idle : c.first(c.who[win])}</p>
+      </div>
+      <div className="fg-card fg-wide">
+        <h3>{c.barber}</h3>
+        <p aria-live="polite">{win === null ? c.offer : c.gone(c.who[win])}</p>
       </div>
       <button className="lv-btn lv-btn--solid" onClick={() => setWin(win === null ? Math.round(Math.random()) : null)}>{win === null ? c.go : c.again}</button>
     </div>

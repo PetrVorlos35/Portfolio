@@ -8,12 +8,23 @@ import { Btn, LiveContact, LiveNav } from "../Shell";
 import { BOOKD } from "./geometry";
 import { AppIcon, Construction, Dot, MarkSvg, Optics, SymbolSvg } from "./drawings";
 import { draftMark } from "./geometry";
+import { nbsp } from "@/lib/nbsp";
+import { FONTS } from "@/lib/bookd-theme";
+import { shopFonts } from "../bookdFonts";
 
 const SlotScene = dynamic(() => import("./SlotScene"), { ssr: false });
 
 type Name = { name: string; round: string; domains: string; note: string; won?: boolean };
 
-const COPY = {
+/** Four shops dressed with bookd's own typefaces and corners, so they differ the way real ones do. */
+const LOOKS = [
+  { head: "solid", radius: "12px", font: FONTS.tezke },
+  { head: "light", radius: "3px", font: FONTS.elegantni },
+  { head: "center", radius: "999px", font: FONTS.moderni },
+  { head: "dark", radius: "0px", font: FONTS.uzke },
+];
+
+const COPY = nbsp({
   cs: {
     back: "bookd: případová studie",
     title: "Volno se zaplní samo.",
@@ -68,7 +79,7 @@ const COPY = {
         title: "Konstrukce",
         text: [
           "Logo nepoužívá žádné písmo. Jsou to čtyři kružnice a pět čar se zakulacenými konci, všechno v tloušťce 16 na výšku písmen 100.",
-          "Geometrie žije v jednom souboru v kódu aplikace. Skript z ní generuje SVG, favicon i ikony pro telefon a z téhož souboru je postavená i 3D scéna nahoře na této stránce.",
+          "Geometrie žije v jednom souboru v kódu aplikace. Skript z ní generuje SVG, favicon i ikony pro telefon a stejná geometrie skládá i 3D scénu nahoře na této stránce.",
         ],
         labels: { title: "Konstrukční výkres loga bookd s kótami", stroke: "tah 16", bowl: "R 30", disc: "R 29", x: "x-výška 60", cap: "100", base: "účaří", gaps: "mezery" },
       },
@@ -96,7 +107,7 @@ const COPY = {
       },
       type: {
         title: "Písmo",
-        text: ["Logo je kreslené, takže písmo může být tiché. Onest je stejný v aplikaci, v e-mailech i tady. Má kulatá bříška, která ladí s logem, a dobře stavěné české znaky."],
+        text: ["Logo je kreslené, takže písmo může být tiché. Onest je v aplikaci, na stránkách podniků i tady. Má kulatá bříška, která ladí s logem, a dobře stavěné české znaky."],
         sample: "Volno se zaplní samo.",
         glyphs: "Aa Čč Řř Žž",
       },
@@ -183,7 +194,7 @@ const COPY = {
         title: "Construction",
         text: [
           "The logo uses no typeface. It is four circles and five round-capped lines, all 16 thick on a letter height of 100.",
-          "The geometry lives in one file in the app's code. A script turns it into the SVGs, the favicon and the phone icons, and the 3D scene at the top of this page is built from the same file.",
+          "The geometry lives in one file in the app's code. A script turns it into the SVGs, the favicon and the phone icons, and the same geometry builds the 3D scene at the top of this page.",
         ],
         labels: { title: "Construction drawing of the bookd logo with dimensions", stroke: "stroke 16", bowl: "R 30", disc: "R 29", x: "x-height 60", cap: "100", base: "baseline", gaps: "gaps" },
       },
@@ -211,7 +222,7 @@ const COPY = {
       },
       type: {
         title: "Type",
-        text: ["The logo is drawn, so the typeface can stay quiet. Onest is the same in the app, the e-mails and here. Its round bowls sit well with the logo, and its Czech accents are well built."],
+        text: ["The logo is drawn, so the typeface can stay quiet. Onest runs in the app, on the shops' pages and here. Its round bowls sit well with the logo, and its Czech accents are well built."],
         sample: "Free slots fill themselves.",
         glyphs: "Aa Čč Řř Žž",
       },
@@ -244,7 +255,7 @@ const COPY = {
       },
     },
   },
-};
+});
 
 const IDS = ["brief", "name", "directions", "build", "optics", "color", "type", "icon", "shops"] as const;
 type SlotId = (typeof IDS)[number];
@@ -377,18 +388,8 @@ export default function BookdBrand() {
   useInView();
   useAutoMorph("optics", setOptic);
   const [tone, setTone] = useState(0);
+  const [shop, setShop] = useState(0); // phones show one shop at a time
   const sw = t.ch.color.sw[tone];
-  const railRef = useRef<HTMLOListElement>(null);
-
-  // keep the current slot in view on the phone's horizontal rail
-  useEffect(() => {
-    const rail = railRef.current;
-    const cur = rail?.querySelector<HTMLElement>("[aria-current='step']");
-    if (rail && cur && rail.scrollWidth > rail.clientWidth) {
-      rail.scrollTo({ left: cur.offsetLeft - 16, behavior: "smooth" });
-    }
-  }, [reached]);
-
   const head = (id: SlotId) => {
     const i = IDS.indexOf(id);
     return (
@@ -417,7 +418,7 @@ export default function BookdBrand() {
           <p className="bb-hint" aria-hidden>{t.hint}</p>
           <button className="bb-replay" onClick={() => setReplay((n) => n + 1)}>
             <svg viewBox="0 0 20 20" aria-hidden><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            {t.replay}
+            <span>{t.replay}</span>
           </button>
         </header>
 
@@ -427,7 +428,8 @@ export default function BookdBrand() {
         <div className="bb-day">
           <nav className="bb-rail" aria-label={t.day}>
             <p className="bb-rail__day">{t.day}<span>{Math.max(reached + 1, 0)} / {IDS.length}</span></p>
-            <ol ref={railRef}>
+            <p className="bb-rail__now" aria-hidden key={reached}>{t.ch[IDS[Math.max(reached, 0)]].title}</p>
+            <ol>
               {IDS.map((id, i) => (
                 <li key={id} aria-current={reached === i ? "step" : undefined} className={reached >= i ? "is-booked" : ""}>
                   <a href={`#${id}`}>
@@ -450,7 +452,7 @@ export default function BookdBrand() {
                   {t.ch.brief.places.map(([size, where], i) => (
                     <li key={where}>
                       <span className="bb-places__art">
-                        {i === 0 && <SymbolSvg kind="A" className="bb-s16" />}
+                        {i === 0 && <span className="bb-places__tab"><SymbolSvg kind="A" className="bb-s16" />bookd</span>}
                         {i === 1 && <AppIcon size={60} />}
                         {i === 2 && <span className="bb-via"><span>{t.ch.shops.via}</span><MarkSvg className="bb-via__mark" /></span>}
                         {i === 3 && <span className="bb-from"><AppIcon size={28} /><b>bookd</b></span>}
@@ -471,7 +473,7 @@ export default function BookdBrand() {
                 <tbody>
                   {t.ch.name.rows.map((r, i) => (
                     <tr key={r.name} className={r.won ? "is-won" : ""} style={{ "--i": i } as CSSProperties}>
-                      <th scope="row"><Dot booked={!!r.won} className="bb-dot" /><span>{r.name}</span></th>
+                      <th scope="row"><div><Dot booked={!!r.won} className="bb-dot" /><span>{r.name}</span></div></th>
                       <td>{r.round}</td>
                       <td>{r.domains}</td>
                       <td>{r.note}</td>
@@ -501,7 +503,7 @@ export default function BookdBrand() {
                         <section data-in id="build" className="bb-ch bb-ch--wide">
               {head("build")}
               <div className="bb-text">{t.ch.build.text.map((p) => <p key={p}>{p}</p>)}</div>
-              <div className="bb-plate"><Construction labels={t.ch.build.labels} /></div>
+              <div className="bb-plate bb-plate--cons"><Construction labels={t.ch.build.labels} /><Construction labels={t.ch.build.labels} compact /></div>
             </section>
 
                         <section data-in id="optics" className="bb-ch bb-ch--wide">
@@ -587,12 +589,17 @@ export default function BookdBrand() {
                         <section data-in id="shops" className="bb-ch bb-ch--wide">
               {head("shops")}
               <div className="bb-text">{t.ch.shops.text.map((p) => <p key={p}>{p}</p>)}</div>
-              <ul className="bb-shops">
-                {t.ch.shops.shops.map((s) => (
-                  <li key={s.name} style={{ "--c": s.hex } as CSSProperties}>
+              <div className="bb-pick" role="group" aria-label={t.ch.shops.title}>
+                {t.ch.shops.shops.map((s, i) => (
+                  <button key={s.name} aria-label={s.name} aria-pressed={shop === i} onClick={() => setShop(i)} style={{ "--c": s.hex } as CSSProperties}>{s.name[0]}</button>
+                ))}
+              </div>
+              <ul className={`bb-shops ${shopFonts}`}>
+                {t.ch.shops.shops.map((s, i) => (
+                  <li key={s.name} className={`is-${LOOKS[i].head} ${shop === i ? "is-on" : ""}`} style={{ "--c": s.hex, "--r": LOOKS[i].radius, "--disp": LOOKS[i].font.family, "--w": LOOKS[i].font.weight, "--track": LOOKS[i].font.tracking } as CSSProperties}>
                     <div className="bb-shop__top"><span className="bb-shop__av">{s.name[0]}</span><b>{s.name}</b><span>{s.city}</span></div>
                     <div className="bb-shop__times">{["9:30", "11:00", "14:00", "16:30"].map((h) => <span key={h}>{h}</span>)}</div>
-                    <p className="bb-via"><span>{t.ch.shops.via}</span><MarkSvg className="bb-via__mark" /></p>
+                    <p className="bb-via"><span>{t.ch.shops.via}</span><MarkSvg className="bb-via__mark" ink={LOOKS[i].head === "dark" ? "#fff" : undefined} accent={LOOKS[i].head === "dark" ? "#8f9bff" : undefined} /></p>
                   </li>
                 ))}
               </ul>

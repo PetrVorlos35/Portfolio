@@ -20,6 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.1,
     },
+    {
+      url: `${SITE}/projects/bookd/brand`,
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
     ...CASES.map(({ slug }) => ({
       url: `${SITE}/projects/${slug}`,
       changeFrequency: "yearly" as const,
