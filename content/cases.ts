@@ -17,11 +17,13 @@ export type CaseText = {
   demo: string;
   /** Phones show only part of some demos. */
   demoSmall?: string;
+  /** Something the reader should know before the numbers, e.g. that a brief was an exercise. */
+  note?: string;
   facts: [string, string][];
   chapters: Chapter[];
 };
 /** `seo` is the description in search results, in Czech like the page the crawlers get. */
-export type Case = { slug: string; title: string; seo: string; live: string; repo?: string; cs: CaseText; en: CaseText };
+export type Case = { slug: string; title: string; seo: string; live?: string; repo?: string; /** Public Figma link, shown at the end of the case. */ figma?: string; /** Listed under school projects, not among the apps. */ school?: boolean; cs: CaseText; en: CaseText };
 
 export const CASES: Case[] = nbsp<Case[]>([
   {
@@ -153,5 +155,40 @@ export const CASES: Case[] = nbsp<Case[]>([
       ],
     },
   },
+  {
+    slug: "csfd",
+    title: "ČSFD",
+    seo: "Případová studie školního redesignu ČSFD. Od osmi skic k prototypu, který pomůže vybrat film na večer. Koncept, obrazovky a prototyp ve Figmě.",
+    school: true,
+    figma: "https://www.figma.com/proto/u8Bc9weWAGXei6IGvq4lIV/Semestralka?page-id=180%3A659&node-id=180-1332&starting-point-node-id=180%3A1332&scaling=scale-down-width",
+    cs: {
+      tagline: "Školní redesign filmové databáze. Hlavní otázka byla, co pustit v pátek večer, aby vybírání netrvalo déle než film.",
+      note: "Zadání bylo cvičné a čísla z výzkumu v něm jsou vymyšlená. S ČSFD projekt není nijak spojený.",
+      demo: "Zmenšený prototyp s vymyšlenými filmy. Vyberte, kdo se dívá, a pak třikrát rozhodněte.",
+      facts: [["Co jsem dělal", "Koncept, obrazovky i prototyp"], ["Kdy", "Říjen až prosinec 2026"], ["Postaveno na", "Figma, shadcn/ui"], ["Stav", "Odevzdaný studentský koncept"]],
+      chapters: [
+        { title: "Osm nápadů za osm minut", text: ["V zadání byl táta, který s dětmi každý pátek půl hodiny hledá film. Na jeho problém jsem nakreslil osm skic, na každou byla minuta. Krásné nejsou, ale o to v tu chvíli nejde.", "Dál šly tři. Než se podíváte které, zkuste vybrat sami."], figure: "sketches" },
+        { title: "Nejdřív hvězdy, potom účet", text: ["Podle zadání lidé hodnotí hned po filmu, nebo vůbec. A registrační formulář jich 61 % nedokončí.", "Hodnocení se proto uloží hned do prohlížeče. Účet návrh nabídne až ve chvíli, kdy je co ztratit."], figure: "rate" },
+        { title: "Jen to, co si můžu pustit", text: ["Tip na film, který nemám kde pustit, je k ničemu. Služby se proto zaškrtnou jednou a platí pro celý web."], figure: "services" },
+        { title: "Co bych dnes udělal jinak", text: ["Začal bych telefonem. Podle zadání z něj chodí 68 % lidí a já mám všechny obrazovky pro počítač.", "A dal bych prototyp do ruky někomu, kdo v pátek opravdu vybírá film. Zatím nevím, jestli by souboj dvou filmů hádku u televize skutečně ukončil."] },
+        { title: "Projděte si ho celý", text: ["Tohle je prototyp, který jsem na konci semestru odevzdal a obhajoval. Začíná třemi otázkami a dovede vás až k filmu na večer.", "Mně z něj zůstalo hlavně pořadí: nejdřív člověk a jeho pátek večer, teprve potom obrazovky."], figure: "proto" },
+      ],
+    },
+    en: {
+      tagline: "A school redesign of a Czech film database. The main question was what to play on a Friday night without choosing for longer than the film runs.",
+      note: "The brief was an exercise and its research numbers are made up. The project has no connection to ČSFD.",
+      demo: "A miniature prototype with made-up films. Choose who's watching, then decide three times.",
+      facts: [["What I did", "Concept, screens and prototype"], ["When", "October to December 2026"], ["Built with", "Figma, shadcn/ui"], ["Status", "A finished student concept"]],
+      chapters: [
+        { title: "Eight ideas in eight minutes", text: ["The brief had a dad who spends half an hour every Friday looking for a film with his kids. I drew eight sketches for his problem, with a minute for each. They aren't pretty, but that isn't the point at that stage.", "Three went further. Before you see which, try picking your own."], figure: "sketches" },
+        { title: "Stars first, account later", text: ["According to the brief, people rate a film right after watching or not at all. And 61% never finish the sign-up form.", "So the rating is saved in the browser straight away. The design offers an account only once there is something to lose."], figure: "rate" },
+        { title: "Only what I can play", text: ["A tip for a film I have nowhere to watch is useless. So you tick your services once and the whole site respects it."], figure: "services" },
+        { title: "What I'd do differently", text: ["I'd start with the phone. According to the brief 68% of visits come from one, and all my screens are for a computer.", "And I'd hand the prototype to someone who really is choosing a film on a Friday. I don't know yet whether two films head to head would settle the argument on the sofa."] },
+        { title: "Click through all of it", text: ["This is the prototype I handed in and presented at the end of term. It is in Czech, starts with three questions and takes you all the way to tonight's film.", "What stayed with me is the order: first the person and their Friday night, and only then the screens."], figure: "proto" },
+      ],
+    },
+  },
 ]);
 export const caseBy = (slug: string) => CASES.find((c) => c.slug === slug);
+/** Running apps, without school projects. */
+export const APPS = CASES.filter((c) => !c.school);

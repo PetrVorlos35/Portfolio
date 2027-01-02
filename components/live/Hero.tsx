@@ -4,7 +4,7 @@
 import type { CSSProperties } from "react";
 import { nbsp } from "@/lib/nbsp";
 import { useLanguage } from "@/context/LanguageContext";
-import { CASES } from "@/content/cases";
+import { APPS } from "@/content/cases";
 import { BigName, Hacek } from "./Logo";
 import { EMAIL } from "./Shell";
 
@@ -35,7 +35,7 @@ export default function Hero() {
       <h1><BigName /></h1>
       <div className="hn-tabs">
         <p><span>{c.down}</span><Hacek /></p>
-        {CASES.map((x, i) => (
+        {APPS.map((x, i) => (
           <a key={x.slug} className={`is-${x.slug}`} href={`#${x.slug}`} style={{ "--i": i } as CSSProperties}>{x.title}</a>
         ))}
       </div>

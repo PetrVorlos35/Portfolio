@@ -3,6 +3,7 @@
 /** Small working models used inside the case studies. Each one shows a single decision. */
 import { useEffect, useRef, useState } from "react";
 import { Chair, Styles } from "./BookdFigures";
+import { Proto, Rate, Services, Sketches } from "./CsfdFigures";
 import { Money, Notebook } from "./JourneoFigures";
 import { keepCaret, mergeText } from "./journeoMerge";
 import { Hike, Mail, Minute, Sync } from "./OutlayFigures";
@@ -277,4 +278,4 @@ function Cycles() {
   );
 }
 
-export const FIGURES = { conflict: Conflict, race: Race, contrast: Contrast, logo: Logo, cents: Cents, cycles: Cycles, notebook: Notebook, money: Money, chair: Chair, styles: Styles, credit: Credit, slip: Slip, net: Net, guest: Guest, minute: Minute, mail: Mail, hike: Hike, sync: Sync };
+export const FIGURES = { conflict: Conflict, race: Race, contrast: Contrast, logo: Logo, cents: Cents, cycles: Cycles, notebook: Notebook, money: Money, chair: Chair, styles: Styles, credit: Credit, slip: Slip, net: Net, guest: Guest, minute: Minute, mail: Mail, hike: Hike, sync: Sync, sketches: Sketches, rate: Rate, services: Services, proto: Proto };

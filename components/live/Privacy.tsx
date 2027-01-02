@@ -23,10 +23,11 @@ const COPY = nbsp({
         "Dělám to proto, abych věděl, jestli web někdo čte (oprávněný zájem). Záznamy mažu po 400 dnech. Pokud to nechcete, otevřete jednou vorlos.eu/?notrack=1 a na tomhle zařízení se přestane měřit všechno.",
       ]],
       ["Co si web pamatuje u vás", ["V prohlížeči zůstane zvolený jazyk a vaše odpověď o nahrávání."]],
+      ["Prototyp z Figmy", ["Na stránce projektu ČSFD je vložený prototyp přímo z Figmy. Jakmile k němu doscrollujete, Figma uvidí vaši IP adresu a může si uložit vlastní cookies. Na telefonu se nenačítá."]],
       ["Když mi napíšete", ["E-mail použiju jen k tomu, abych vám odpověděl a domluvili jsme se na práci."]],
       ["Vaše práva", ["Můžete chtít vědět, co o vás mám, nechat to opravit nebo smazat a vznést námitku. Stačí napsat na petr@vorlos.eu. Stížnost přijímá Úřad pro ochranu osobních údajů, uoou.gov.cz."]],
     ],
-    date: "Platí od 16. prosince 2026.",
+    date: "Platí od 2. ledna 2027.",
   },
   en: {
     title: "Privacy",
@@ -44,10 +45,11 @@ const COPY = nbsp({
         "I do it to know whether anyone reads the site (legitimate interest). Records are deleted after 400 days. If you'd rather not be counted, open vorlos.eu/?notrack=1 once and everything stops on this device.",
       ]],
       ["What the site remembers on your side", ["Your browser keeps the chosen language and your answer about recordings."]],
+      ["The Figma prototype", ["The ČSFD project page has a prototype embedded straight from Figma. Once you scroll to it, Figma sees your IP address and may store its own cookies. It doesn't load on phones."]],
       ["When you write to me", ["I use your e-mail only to reply and to agree on the work."]],
       ["Your rights", ["You can ask what I have about you, have it corrected or deleted, and object. Just write to petr@vorlos.eu. Complaints go to the Czech Office for Personal Data Protection, uoou.gov.cz."]],
     ],
-    date: "Valid from 16 December 2026.",
+    date: "Valid from 2 January 2027.",
   },
 });
 

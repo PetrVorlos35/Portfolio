@@ -13,6 +13,7 @@ import BookdDemo, { SHOP_COLORS } from "./BookdDemo";
 import SplitDemo from "./SplitDemo";
 import SubsDemo from "./SubsDemo";
 import SpecSlider from "./SpecSlider";
+import School from "./School";
 import About from "./About";
 
 const COPY = nbsp({
@@ -90,7 +91,7 @@ function Project({ slug, text, small, children, flip, style }: { slug: string; t
         {small && <p className="is-small">{small}</p>}
         <div className="lv-row">
           <Btn href={`/projects/${slug}`} solid>{c.story}</Btn>
-          <Btn href={p.live}>{c.open}</Btn>
+          {p.live && <Btn href={p.live}>{c.open}</Btn>}
         </div>
       </div>
       {children}
@@ -126,6 +127,7 @@ export default function LiveHome() {
         <BrandBand where="home" />
         <Project slug="splitee" text={c.splitee}><SplitDemo /></Project>
         <Project slug="outlay" text={c.outlay} flip><SubsDemo /></Project>
+        <School />
 
         <section id="prace" className="lv-work">
           <div className="lv-work__top">

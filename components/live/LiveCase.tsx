@@ -12,10 +12,11 @@ import BrandBand from "./brand/BrandBand";
 import BookdDemo, { SHOP_COLORS } from "./BookdDemo";
 import SplitDemo from "./SplitDemo";
 import SubsDemo from "./SubsDemo";
+import CsfdDemo from "./CsfdDemo";
 
 const COPY = {
-  cs: { open: "Otevřít aplikaci", code: "Kód na GitHubu", back: "Všechny projekty", cv: "Zpět na CV", next: "Další projekt" },
-  en: { open: "Open the app", code: "Code on GitHub", back: "All projects", cv: "Back to CV", next: "Next project" },
+  cs: { open: "Otevřít aplikaci", code: "Kód na GitHubu", figma: "Otevřít prototyp ve Figmě", back: "Všechny projekty", cv: "Zpět na CV", next: "Další projekt" },
+  en: { open: "Open the app", code: "Code on GitHub", figma: "Open the prototype in Figma", back: "All projects", cv: "Back to CV", next: "Next project" },
 };
 
 /** Turns the first occurrence of the chapter's link word into a link. */
@@ -53,10 +54,13 @@ export default function LiveCase({ slug }: { slug: string }) {
           <h1>{study.title}</h1>
           <div className="lc-intro">
             <p className="lc-tag">{t.tagline}</p>
-            <div className="lv-row">
-              <Btn href={study.live} solid>{c.open}</Btn>
-              {study.repo && <Btn href={study.repo}>{c.code}</Btn>}
-            </div>
+            {t.note && <p className="lc-note">{t.note}</p>}
+            {(study.live || study.repo) && (
+              <div className="lv-row">
+                {study.live && <Btn href={study.live} solid>{c.open}</Btn>}
+                {study.repo && <Btn href={study.repo}>{c.code}</Btn>}
+              </div>
+            )}
           </div>
           <dl>
             {t.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -66,18 +70,19 @@ export default function LiveCase({ slug }: { slug: string }) {
             {slug === "bookd" && <BookdDemo color={shop} onColor={setShop} />}
             {slug === "splitee" && <SplitDemo />}
             {slug === "outlay" && <SubsDemo />}
+            {slug === "csfd" && <CsfdDemo />}
             <p className={t.demoSmall && "is-wide"}>{t.demo}</p>
             {t.demoSmall && <p className="is-small">{t.demoSmall}</p>}
           </div>
         </header>
 
         <article className="lc-body">
-          {t.chapters.map((ch) => {
+          {t.chapters.map((ch, i) => {
             const Figure = ch.figure && FIGURES[ch.figure];
             return (
               <section key={ch.title} className={ch.figure ? `is-figure is-${ch.figure}` : ch.images?.length === 1 && ch.images[0].h > ch.images[0].w * 0.8 ? "is-side" : ""}>
                 <h2>{ch.title}</h2>
-                <div className="lc-text">{ch.text.map((x) => <p key={x}>{linked(x, ch.link)}</p>)}</div>
+                <div className="lc-text">{ch.text.map((x) => <p key={x}>{linked(x, ch.link)}</p>)}{study.figma && i === t.chapters.length - 1 && <Btn href={study.figma} solid>{c.figma}</Btn>}</div>
                 {Figure && <Figure />}
                 {ch.images && (
                   <div className={`lc-imgs lc-imgs--${ch.images.length}`}>

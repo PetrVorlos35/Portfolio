@@ -240,8 +240,8 @@ export default function Resume() {
                   const lines = focus === "both" ? [p.design[0], p.code[0]] : p[focus];
                   return (
                     <motion.div layout="position" transition={spring} key={slug} className="cv-project" data-state={state(slug)}>
-                      <h4><a href={study.live} target="_blank" rel="noopener noreferrer">{study.title}</a></h4>
-                      <p className="cv-what">{p.what}, <span>{study.live.replace("https://", "")}</span></p>
+                      <h4><a href={study.live!} target="_blank" rel="noopener noreferrer">{study.title}</a></h4>
+                      <p className="cv-what">{p.what}, <span>{study.live!.replace("https://", "")}</span></p>
                       {lines.map((l) => <p key={l}>{l}</p>)}
                       <Link href={`/projects/${slug}?from=cv`}>{c.story}</Link>
                     </motion.div>

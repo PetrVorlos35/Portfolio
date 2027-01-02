@@ -31,7 +31,7 @@ export const homeData = {
 
 export const cvData = { "@context": "https://schema.org", "@type": "ProfilePage", url: `${SITE}/cv`, inLanguage: "cs", mainEntity: person };
 
-export const caseData = (p: { slug: string; title: string; live: string; repo?: string }, description: string) => ({
+export const caseData = (p: { slug: string; title: string; live?: string; repo?: string }, description: string) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -42,7 +42,8 @@ export const caseData = (p: { slug: string; title: string; live: string; repo?: 
       image: `${SITE}/opengraph-image.png`,
       inLanguage: "cs",
       author: { "@type": "Person", "@id": PERSON, name: "Petr Vorlíček", url: SITE },
-      about: { "@type": "WebApplication", name: p.title, url: p.live, ...(p.repo ? { sameAs: p.repo } : {}) },
+      // A school concept has no running app to point at.
+      ...(p.live ? { about: { "@type": "WebApplication", name: p.title, url: p.live, ...(p.repo ? { sameAs: p.repo } : {}) } } : {}),
     },
     {
       "@type": "BreadcrumbList",

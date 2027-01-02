@@ -13,7 +13,7 @@ Available for websites, web apps and redesigns of older sites. Contact: petr@vor
 
 ## Projects
 
-${CASES.map((c) => `- [${c.title}](${SITE}/projects/${c.slug}): ${c.en.tagline} Live at ${c.live}`).join("\n")}
+${CASES.map((c) => `- [${c.title}](${SITE}/projects/${c.slug}): ${c.en.tagline} ${c.live ? `Live at ${c.live}` : c.en.note}`).join("\n")}
 
 ## More
 
